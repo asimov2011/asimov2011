@@ -3,6 +3,8 @@
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0008--9952--1477-A6CE39?logo=orcid&logoColor=white)](https://orcid.org/0009-0008-9952-1477)
 [![Preprints](https://img.shields.io/badge/Preprints-asimov2011.github.io-1682D4)](https://asimov2011.github.io/asimov2011/)
 
+Preprints: [https://asimov2011.github.io/asimov2011/](https://asimov2011.github.io/asimov2011/)
+
 ## About
 
 **Carmelo Fiorilla** is an Italian independent researcher and technologist who applies a rigorous systems-theory approach to Artificial Intelligence, leveraging AI systems as computational and research accelerators across diverse scientific and technical domains.
@@ -17,6 +19,7 @@ He studied Electronic Engineering at the University of Catania and Politecnico d
 * **Author:** Carmelo Fiorilla
 * **Date:** November 9, 2026
 * **DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24063714.svg)](https://doi.org/10.5281/zenodo.24063714)
+* **DOI link:** [https://doi.org/10.5281/zenodo.24063714](https://doi.org/10.5281/zenodo.24063714)
 * **Paper page & PDF:** [https://asimov2011.github.io/asimov2011/reasoning-theory/](https://asimov2011.github.io/asimov2011/reasoning-theory/)
 * **Zenodo record:** [https://zenodo.org/records/24063714](https://zenodo.org/records/24063714)
 * **Summary:** An operational and axiomatic investigation into the minimal structural requirements and irreducible computational cost of reasoning systems.
@@ -25,6 +28,7 @@ He studied Electronic Engineering at the University of Catania and Politecnico d
 * **Author:** Carmelo Fiorilla
 * **Date:** November 9, 2026
 * **DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24063718.svg)](https://doi.org/10.5281/zenodo.24063718)
+* **DOI link:** [https://doi.org/10.5281/zenodo.24063718](https://doi.org/10.5281/zenodo.24063718)
 * **Paper page & PDF:** [https://asimov2011.github.io/asimov2011/kiafura-architecture/](https://asimov2011.github.io/asimov2011/kiafura-architecture/)
 * **Zenodo record:** [https://zenodo.org/records/24063718](https://zenodo.org/records/24063718)
 * **Summary:** The design of a reasoning machine that reasons without tokens and without text: its reasoning state is a typed causal graph, and at run time language models only translate between the machine and the world.
@@ -33,6 +37,7 @@ He studied Electronic Engineering at the University of Catania and Politecnico d
 * **Author:** Carmelo Fiorilla
 * **Date:** November 9, 2026
 * **DOI:** [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24063720.svg)](https://doi.org/10.5281/zenodo.24063720)
+* **DOI link:** [https://doi.org/10.5281/zenodo.24063720](https://doi.org/10.5281/zenodo.24063720)
 * **Paper page & PDF:** [https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/](https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/)
 * **Zenodo record:** [https://zenodo.org/records/24063720](https://zenodo.org/records/24063720)
 * **Summary:** A fragment of Kiafura built and run on ARC-AGI-2 (ARC Prize 2026), which compiles verified solutions of training tasks into frozen operational memory, and what that memory did and did not transfer.
