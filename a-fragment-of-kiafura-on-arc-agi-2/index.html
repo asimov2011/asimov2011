@@ -25,7 +25,16 @@
 body{background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,serif;max-width:46rem;margin:0 auto;padding:2rem 16px}
 a{color:var(--link);overflow-wrap:anywhere}h1{font-size:1.6rem;line-height:1.3}.meta{color:var(--mute);font-size:.95rem}
 .btn{display:inline-block;padding:.4rem .9rem;border:1px solid var(--line);border-radius:6px;margin:.3rem .4rem .3rem 0;text-decoration:none}
-li{margin-bottom:1rem}pre{white-space:pre-wrap;font-size:.85rem;border:1px solid var(--line);padding:.8rem;border-radius:6px}</style></head><body>
+li{margin-bottom:1rem}pre{white-space:pre-wrap;font-size:.85rem;border:1px solid var(--line);padding:.8rem;border-radius:6px}
+.fulltext table{border-collapse:collapse;width:100%;font-size:.85rem;display:block;overflow-x:auto}
+.fulltext th,.fulltext td{border-top:1px solid var(--line);padding:.3rem .4rem;vertical-align:top}
+.fulltext caption{text-align:left;font-size:.9rem;padding:.4rem 0}
+.fulltext blockquote{border-left:3px solid var(--line);margin:1rem 0;padding:.2rem 1rem}
+.fulltext figure{margin:1rem 0}.fulltext figcaption{font-size:.9rem;color:var(--mute)}
+.fulltext .csl-entry{margin-bottom:.5rem;font-size:.9rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.fulltext .math{overflow-wrap:anywhere}</style><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body>
 <p class="meta"><a href="../">Carmelo Fiorilla</a> · Preprint</p>
 <h1>A Fragment of Kiafura on ARC-AGI-2: Frozen Runs, What They Transferred, and Why Static Memory Needs a Reasoner</h1>
 <p class="meta">Carmelo Fiorilla (ORCID: <a href="https://orcid.org/0009-0008-9952-1477">https://orcid.org/0009-0008-9952-1477</a>), Independent researcher · 9 November 2026<br>
@@ -34,12 +43,1511 @@ DOI: <a href="https://doi.org/10.5281/zenodo.24063720">https://doi.org/10.5281/z
 <h2>Links</h2><ul>
 <li>PDF (this site): <a href="https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/a-fragment-of-kiafura-on-arc-agi-2.pdf">https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/a-fragment-of-kiafura-on-arc-agi-2.pdf</a></li>
 <li>DOI: <a href="https://doi.org/10.5281/zenodo.24063720">https://doi.org/10.5281/zenodo.24063720</a></li>
+<li>Full text (Markdown): <a href="https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/a-fragment-of-kiafura-on-arc-agi-2.md">https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/a-fragment-of-kiafura-on-arc-agi-2.md</a></li>
 <li>Zenodo record: <a href="https://zenodo.org/records/24063720">https://zenodo.org/records/24063720</a></li>
 <li>Zenodo PDF: <a href="https://zenodo.org/records/24063720/files/a-fragment-of-kiafura-on-arc-agi-2.pdf">https://zenodo.org/records/24063720/files/a-fragment-of-kiafura-on-arc-agi-2.pdf</a></li>
 <li>This page: <a href="https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/">https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/</a></li>
 <li>Author ORCID: <a href="https://orcid.org/0009-0008-9952-1477">https://orcid.org/0009-0008-9952-1477</a></li>
 </ul>
 <h2>Abstract</h2><p>Kiafura is a design for a machine that reasons without tokens and without text. A small part of it was built and run on ARC-AGI-2, in ARC Prize 2026, a benchmark whose tasks are grids, whose evidence is a handful of demonstrations, and whose contract allows two answers per test input. The fragment compiles verified solutions of a block of training tasks into frozen operational memory and applies it deterministically on an ordinary processor, with no training and no language model, behind a gate that emits an answer only when it reproduces every demonstration and otherwise names its abstention. This paper documents what was done with it, what it measured, and how the work continues. Each run compiled 100 tasks, was frozen, and was then measured on the 900 it had not seen, with a single answer: it solved between 39 and 63 further tasks, about forty further tasks for every hundred compiled, almost all of ARC-AGI-1 type, and 237 of its 255 answers on those tasks were exact. On the public evaluation set, five predictions were committed before the run: four were confirmed, the fifth was vacuously consistent, and no emission was wrong. Where several answers fit the demonstrations, something must choose, and the fragment has no organ for it. Every rule that chose in its place lost correct answers: requiring two supporting candidates removed five of the seven correct answers on fresh tasks, requiring all runs to agree abstained on ten tasks where one of two answers was right, and a majority of three runs to one was wrong. The two answers of the official contract keep such disagreements but do not resolve them: run by run, two answers solved exactly the tasks one answer solved. On ARC-AGI-2 the two official answers absorb every conflict observed, since no test input had more than two compatible answers; the zero score is a generation loss, answers never produced inside the compiled vocabulary. Choice binds when one answer is allowed or when compatible answers outnumber the slots. Choice among compatible answers cannot be frozen into memory; it needs information the demonstrations do not contain. That is the case, measured, for building the reasoner the design calls for, and Reasoning Theory says what it must bring.</p>
+<h2 id="full-text">Full text</h2>
+<p class="meta">Complete text of the preprint as published on 9 November 2026: the same text as the PDF, converted from its LaTeX source. Diagrams are in the PDF.<br>
+PDF: <a href="https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/a-fragment-of-kiafura-on-arc-agi-2.pdf">https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/a-fragment-of-kiafura-on-arc-agi-2.pdf</a><br>Plain text (Markdown): <a href="https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/a-fragment-of-kiafura-on-arc-agi-2.md">https://asimov2011.github.io/asimov2011/a-fragment-of-kiafura-on-arc-agi-2/a-fragment-of-kiafura-on-arc-agi-2.md</a></p>
+<article class="fulltext">
+<section id="sec:intro" class="level1">
+<h2>1 Introduction</h2>
+<p>On ARC-AGI-2 <span class="citation"
+data-cites="chollet2025arcagi2">(Francois Chollet et al. 2025)</span> a
+system must infer a transformation from a few demonstrations and apply
+it to new inputs. The system reported here compiles verified solutions
+of a block of training tasks into operational memory, freezes it,
+applies it deterministically to the demonstrations of a new task, checks
+every candidate against every demonstration, and emits only what passes.
+When nothing passes, or when it cannot choose among what passes, it says
+so. It runs on an ordinary processor, in plain Python, with no training,
+no gradient and no language anywhere in the loop.</p>
+<p>It is a small part of Kiafura <span class="citation"
+data-cites="fiorilla2026kiafura">(Fiorilla 2026b)</span>, a design for a
+reasoning machine whose memory and reasoning live in explicit,
+inspectable structures rather than in the weights of a model. Most of
+the design is not built. What exists is the part that compiles verified
+solutions into reusable operational memory and the gate that refuses
+unsupported claims. The working hypothesis behind the fragment was that
+much of reasoning could be frozen into that static memory: compile
+enough verified solutions, and the reuse of what was compiled would
+carry the system to tasks it had never seen. This paper reports how far
+that hypothesis went on ARC-AGI-2, where it stopped, and the measurement
+that showed where it stops.</p>
+<p>The paper is a record of a project as much as of a result. It says
+what was done (Section 4), what was measured outside the training pool
+(Section 5), what was got wrong (Section 6), what fixed rules for
+choosing cost (Section 7), where the remaining answers are lost
+(Sections 8 and 9), and how the work was to continue (Section 10). The
+instrument used throughout is that of Reasoning Theory <span
+class="citation" data-cites="fiorilla2026rt">(Fiorilla 2026a)</span>,
+hereafter RT, which separates answers that were never generated from
+answers that were generated and not chosen. The contributions are
+six.</p>
+<ol>
+<li><p><strong>Transfer per compiled task, with one answer</strong>
+(Sections 4 and 9). Five runs, each compiling 100 tasks and frozen
+before evaluation, solved 39 to 63 further tasks each, about forty
+further tasks per hundred compiled, under a single-answer contract
+stricter than the benchmark’s; 237 of the 255 answers outside the
+sources were exact.</p></li>
+<li><p><strong>A preregistered public evaluation with no wrong
+emission</strong> (Section 5). Five predictions were committed before
+the run on the ARC-AGI-2 public evaluation set; four were confirmed and
+the fifth was vacuously consistent.</p></li>
+<li><p><strong>The errors of the project, quantified</strong>
+(Section 6). Five errors are documented with their effect on the
+numbers, including the one that turned five runs of about forty further
+tasks each into twelve tasks beyond all sources.</p></li>
+<li><p><strong>Fixed rules for choosing, measured</strong> (Section 7).
+Requiring two supporting candidates, requiring agreement of all runs,
+and taking the majority each lost correct answers; the official second
+answer keeps disagreements without resolving them and, run by run,
+changed no result. Choice cannot be frozen into memory: this is the
+measurement that separates what static memory can do from what needs a
+reasoner.</p></li>
+<li><p><strong>A decomposition of the remaining losses</strong>
+(Section 8). Compatible answers that were not chosen, which only
+information beyond the evidence can recover, against hypotheses that
+were never generated, which only a larger vocabulary reaches; the
+witnesses of Section 7 are losses of the first kind.</p></li>
+<li><p><strong>The boundary of transfer</strong> (Section 9). Transfer
+is confined to tasks within the compiled vocabulary and grows with the
+vocabulary rather than with the number of examples seen, the boundary RT
+predicts.</p></li>
+</ol>
+<div class="standsbox">
+<p>Place in the series &amp; Reasoning Theory is a theory of reasoning:
+what any reasoner must contain and what reasoning costs <span
+class="citation" data-cites="fiorilla2026rt">(Fiorilla 2026a)</span>.
+Kiafura is an architecture designed to overcome the limits of today’s
+systems and to reason with far less energy <span class="citation"
+data-cites="fiorilla2026kiafura">(Fiorilla 2026b)</span>. <em>A Fragment
+of Kiafura on ARC-AGI-2</em> reports the small part of Kiafura built and
+measured in ARC Prize 2026, whose tasks offered the right conditions
+(this paper).<br />
+Starting point &amp; A fragment of the Kiafura design <span
+class="citation" data-cites="fiorilla2026kiafura">(Fiorilla
+2026b)</span>: compiled operational memory and a fail-closed gate, built
+between July and September 2026; Reasoning Theory for the instrument and
+the predictions <span class="citation"
+data-cites="fiorilla2026rt">(Fiorilla 2026a)</span>.<br />
+Done &amp; Five frozen runs of 100 compiled tasks, each measured on its
+complement with one answer; a preregistered public-evaluation run with
+four predictions confirmed and one vacuously consistent, and no wrong
+emission; fixed rules for choosing among compatible answers, each
+measured, and the official two-answer contract against one answer; the
+split of losses into generation and identification; a linked Kaggle
+entry (Sections 4, 5, 7 and 8).<br />
+Got wrong &amp; Recoveries counted as transfer, later corrected; an
+activation bug that invalidated the single large run; cohorts that did
+not exclude tasks already solved; no arbitration among runs; a detour
+into a universal compiler (Section 6).<br />
+Unknown &amp; What one run compiling 325 or 750 tasks would have
+transferred, with its expectation preregistered and never measured; how
+much of the generation loss is a hypothesis generated and discarded
+(Sections 6 and 8).<br />
+Next &amp; (1) Record the class of every candidate and run the
+identification experiment on the frozen runs, whose gain RT bounds in
+advance (source: RT, Theorem 4.2); (2) clean cohorts and one large run
+measured once; (3) vocabulary growth under verification
+(Section 10).<br />
+Worth doing &amp; For any system evaluated on ARC or with pass@<span
+class="math inline">\(k\)</span>: measure transfer against the sources,
+keep sources and evaluation apart by membership, report availability and
+identification separately, and treat agreement among similar generators
+as a prior, not as evidence (Sections 3 and 8).<br />
+</p>
+</div>
+</section>
+<section id="sec:fragment" class="level1">
+<h2>2 The fragment</h2>
+<section id="what-was-built" class="level2">
+<h3>2.1 What was built</h3>
+<section id="a-run." class="level4">
+<h5>A run.</h5>
+<p>A run takes a block of source tasks from the ARC-AGI-2 training pool,
+solves each, verifies each solution exactly on all its demonstrations,
+and compiles the verified solutions into reusable operational factors:
+parametric programs grouped into families such as spatial transforms,
+object structure, recolouring by pattern, frame completion, region
+topology, relational repair, panel composition and counting, together
+with the bindings that say when they apply. The run must reproduce its
+own block exactly (the source gate: 100 exact, 0 wrong, 0 abstentions);
+it is then frozen, and only then measured on the tasks outside its
+block. Five runs of 100 tasks were measured in full, called A100, A2,
+A300, A4 and A5, 500 distinct sources in all. A100 was built family by
+family in eighteen versions (Figure 2); A4 by successive residuals, 23,
+41, 79, 99 and 100 sources reproduced, ending with eight families and 84
+graphs.</p>
+</section>
+<section id="the-gate." class="level4">
+<h5>The gate.</h5>
+<p>On a new task the procedure is deterministic and never reads the test
+outputs. A run proposes candidate programs; each candidate is executed
+on every demonstration and kept only if it reproduces all of them
+exactly. A surviving candidate produces an output for each test input.
+One surviving output class is emitted; none, or more than one the run
+cannot reconcile, is an abstention. Under the official contract the
+classes emitted by the runs are pooled, up to two distinct classes are
+kept per test input, a single class fills both slots, and no class is a
+named abstention. Figure 1 draws the procedure.</p>
+<figure id="fig:pipeline">
+
+<figcaption><strong>Figure 1.</strong> The fragment and where it loses answers. Frozen runs propose
+candidate programs; only those that reproduce every demonstration
+survive; at most two distinct classes are emitted per test input. RT’s
+instrument (Section 8) assigns every lost answer to one of the two
+dashed points. Nothing in the fragment occupies the second point: there
+is no organ that chooses. <em>(Diagram; see the PDF: <a href="a-fragment-of-kiafura-on-arc-agi-2.pdf">a-fragment-of-kiafura-on-arc-agi-2.pdf</a>)</em></figcaption>
+</figure>
+</section>
+<section id="what-it-is-not." class="level4">
+<h5>What it is not.</h5>
+<p>There is no training and no learned parameter: runs are compiled, not
+fitted, and are read-only once frozen. There is no language model and no
+text in the loop. There is no organ that chooses among compatible
+answers, no structural retrieval, no consolidation and no generative
+core; these are designed organs of Kiafura that the fragment lacks
+(source: Kiafura, Table 3). The fragment is roughly a fifth of the
+design, and every number below comes from it.</p>
+</section>
+<section id="who-built-the-runs." class="level4">
+<h5>Who built the runs.</h5>
+<p>Source solutions and families were authored offline by the developer
+with coding agents, then compiled and frozen; no language model runs at
+test time. Under RT’s attribution rule the authoring belongs to the
+reasoner until the runs are frozen, which is why every transfer result
+is measured after freezing (source: RT, Proposition 4.3).</p>
+</section>
+<section id="embodiment." class="level4">
+<h5>Embodiment.</h5>
+<p>Gate and runs execute in plain Python with the standard library only,
+on one processor, with no external service. The public-evaluation run,
+120 tasks through five frozen runs, took 1,844 seconds of wall-clock
+time with a 120-second limit per run and task. No energy was measured;
+the figure is the cost of the run, not an efficiency claim.</p>
+</section>
+</section>
+<section id="why-arc-agi-2" class="level2">
+<h3>2.2 Why ARC-AGI-2</h3>
+<p>An ARC task is a reasoning episode in RT’s sense in its simplest form
+(source: RT, Definition 2.2). The state is a set of grids; the
+candidates are programs; their consequences, the outputs on the
+demonstrations, are available before any claim; and the terminal status
+is either an answer that survived verification or an abstention. ARC was
+built to measure the efficiency with which a system acquires skill from
+little evidence relative to its priors <span class="citation"
+data-cites="chollet2019measure">(François Chollet 2019)</span>, which is
+the regime in which RT’s identification result bites: with three or four
+demonstrations, many rules fit, and fit alone cannot choose among them
+(source: RT, Figure 3).</p>
+<p>The contract is the second reason. Two answers per test input, either
+of which may match, is a pass@2 contract <span class="citation"
+data-cites="chen2021evaluating">(M. Chen et al. 2021)</span>, the case
+<span class="math inline">\(k=2\)</span> of RT’s instrument: up to two
+compatible answers need no information to choose, every one beyond the
+second must be eliminated by information the system holds (source: RT,
+Theorem 4.2). A benchmark with this contract measures, without intending
+to, how much of a system’s loss is identification, and Section 7 uses it
+so.</p>
+<p>The third reason is that nothing in an ARC task requires text. A
+system can be tested with no language model in any role, the condition
+under which Kiafura’s claim that reasoning need not be language (source:
+RT, Proposition 2.2) can be observed at all.</p>
+</section>
+</section>
+<section id="sec:protocol" class="level1">
+<h2>3 Protocol and accounting</h2>
+<section id="the-sets" class="level2">
+<h3>3.1 The sets</h3>
+<p>Results on tasks of this kind are easy to misread, because the same
+task can be a source for one run and an unseen task for another, and
+because a set can contain sources without saying so. RT states the rule
+(source: RT, Irreducible function 4.3): a system is frozen before it is
+evaluated, and transfer is measured on cases outside every source it was
+built from. Table 1 lists every set used.</p>
+<div id="tab:sets">
+<table>
+<caption><strong>Table 1.</strong> Sets, their relation to the 500 compiled sources, and what each
+can measure. Training-pool numbers are measurements on public data with
+recorded exposure, not competition scores.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Set</th>
+<th style="text-align: left;">Tasks</th>
+<th style="text-align: left;">Contains sources</th>
+<th style="text-align: left;">What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ARC-AGI-2 public evaluation</td>
+<td style="text-align: left;">120</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">the external result (Section 5);
+preregistered</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kaggle leaderboard (hidden)</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">the linked entry; score read from the
+leaderboard</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Training pool, complement of a run</td>
+<td style="text-align: left;">900</td>
+<td style="text-align: left;">other runs’</td>
+<td style="text-align: left;">transfer of one frozen run (Table 7)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Training pool, outside all sources</td>
+<td style="text-align: left;">500</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">transfer of the five runs together</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fresh development set, August</td>
+<td style="text-align: left;">588</td>
+<td style="text-align: left;">88 later sources</td>
+<td style="text-align: left;">prospective rate in August; fresh with
+respect to the sources compiled by 8 August; it also holds the 12
+external solves and all 488 firewall tasks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Training pool, all</td>
+<td style="text-align: left;">1000</td>
+<td style="text-align: left;">all 500</td>
+<td style="text-align: left;">accounting only; never a transfer
+rate</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Kaggle rehearsal file</td>
+<td style="text-align: left;">240</td>
+<td style="text-align: left;">129</td>
+<td style="text-align: left;">runner check only; never a rate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="four-traps" class="level2">
+<h3>3.2 Four traps</h3>
+<p>Each of the following was met in this work and is defused here,
+because each turns a measurement into a misleading headline.</p>
+<ol>
+<li><p><em>Transfer read against the wrong denominator.</em> A100 solves
+140 of the 1,000 training tasks: its 100 sources and 40 more. The
+quantity that says what a compilation buys is further tasks per compiled
+task, 40 per 100. Dividing the 40 by the 900-task complement gives a
+share of the pool, 4.4 per cent, which answers another question and
+understates transfer by an order of magnitude; it was the framing of the
+project’s own early summaries and is not used here.</p></li>
+<li><p><em>Counts that include the sources.</em> The five runs together
+solve 512 of the 1,000 training tasks, but 500 of the 512 are their own
+sources. The figure beyond all sources is 12 of 500, and Error 6.3
+explains why it is so much smaller than five times forty.</p></li>
+<li><p><em>Sets that contain sources silently.</em> The rehearsal file
+used to check the Kaggle runner contains 129 of the 500 sources; on it
+the fragment emitted on all 129 and on 1 of the 111 other tasks. An
+emission rate of about half on that file is an artifact of its
+composition.</p></li>
+<li><p><em>The contract of the evaluator.</em> The historical evaluator
+scored complete tasks with one answer per run and collapsed any
+disagreement among runs to abstention; the benchmark scores each test
+input with two answers. Section 7 measures both on the same
+emissions.</p></li>
+</ol>
+<p>The firewall of the evaluation is membership: the 488 training-pool
+tasks that no run solved were never sources of any run and were not run
+in the demonstration. In August they belonged to the fresh development
+set (Table 1), on which rules and vocabularies were measured, never
+compiled. No protected or private evaluation was performed.</p>
+</section>
+</section>
+<section id="sec:history" class="level1">
+<h2>4 What was done</h2>
+<p>Table 2 gives the history of the fragment from the project’s dated
+log. It is reported because the numbers of this paper are its products,
+and because several of its turns are results in themselves.</p>
+<div id="tab:history">
+<table>
+<caption><strong>Table 2.</strong> What was done, in order. Dates are 2026. All outcomes are
+single-answer and whole-task unless stated; B900 is the 900-task
+complement of a run.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">When</th>
+<th style="text-align: left;">Line</th>
+<th style="text-align: left;">What was done, and what it gave</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">to 27 Jul</td>
+<td style="text-align: left;">Prototype</td>
+<td style="text-align: left;">A rule memory over the training pool: 412
+of 1,000 tasks held a rule reproducing all their demonstrations, work
+done rather than discovery; coverage in a controlled accumulation
+experiment rose from 6.16 to 15.65 per cent; an autonomous composer
+solved 0 of 100 clean new tasks.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">27–31 Jul</td>
+<td style="text-align: left;">Rebuild, F1 and SCI series</td>
+<td style="text-align: left;">A sealed, task-disjoint prospective curve,
+ending at 8 of 63 tasks with no false emission; one accounting error,
+found and corrected (Error 6.1).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">30 Jul–1 Aug</td>
+<td style="text-align: left;">CT-1 to CT-6</td>
+<td style="text-align: left;">Compiled operational memory from 100
+frozen solved tasks: 24 exact on B900 (2 false); a lossless
+reconstruction, 100 of 100 sources and 0 of 900 outside; a causal
+lattice reaching 36 on B900.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1 Aug</td>
+<td style="text-align: left;">CT-2*, the A100 run</td>
+<td style="text-align: left;">The same 100 sources compiled family by
+family in eighteen versions, B900 never loaded (Figure 2); then,
+preregistered: <strong>40 exact, 4 wrong, 856 abstentions on
+B900</strong>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2 Aug</td>
+<td style="text-align: left;">A2 and A200</td>
+<td style="text-align: left;">The second block of the same random split,
+compiled as a run and cumulatively with A100: 200 of 200 sources; on the
+800 tasks outside both blocks, 42 exact, 3 wrong. The project records
+“about 40 tasks transferred for every source block of 100”.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2–3 Aug</td>
+<td style="text-align: left;">A325</td>
+<td style="text-align: left;">One run on the 325 verified solutions
+disjoint from A100 and A2: 325 of 325 sources; expected 100 to 160 exact
+on its 675-task complement. Never validly measured (Error 6.2).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Aug–Sep</td>
+<td style="text-align: left;">A300, A4, A5</td>
+<td style="text-align: left;">Further blocks of 100, each compiled,
+frozen and measured on its complement: 39, 51 and 63 further tasks
+(Table 7).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">8–14 Sep</td>
+<td style="text-align: left;">Industrialisation</td>
+<td style="text-align: left;">Seven stages towards a universal
+deterministic compiler; closed as a scope error (Error 6.5).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Aug–Sep</td>
+<td style="text-align: left;">Rules for choosing</td>
+<td style="text-align: left;">A support threshold on the fresh set;
+strict consensus of the five runs; then their emissions pooled under the
+official contract (Section 7). Development stopped on 18 September.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Oct–Nov</td>
+<td style="text-align: left;">External</td>
+<td style="text-align: left;">Linked Kaggle entry; preregistered run on
+the public evaluation set (Section 5).</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The A100 run is the reference. Its construction is drawn in Figure 2:
+each version added one family of operational graphs derived from the
+sources alone, and each was checked on the sources with the complement
+unloaded. It reached 100 of 100 with no false emission at any step; the
+measurement on its complement was then preregistered and run once.</p>
+<figure id="fig:ctstar">
+
+<figcaption><strong>Figure 2.</strong> The A100 run, built family by family. Each version adds the
+operational graphs of one family, derived from the 100 sources alone;
+the curve counts sources reproduced exactly. The complement was not
+loaded during construction. <em>(Diagram; see the PDF: <a href="a-fragment-of-kiafura-on-arc-agi-2.pdf">a-fragment-of-kiafura-on-arc-agi-2.pdf</a>)</em></figcaption>
+</figure>
+</section>
+<section id="sec:public" class="level1">
+<h2>5 The external result</h2>
+<p>Before running the fragment on the ARC-AGI-2 public evaluation set,
+five predictions were committed to the project repository on 2 November
+2026, derived from the functions the fragment lacks and from rates
+measured earlier (source: RT, Predictions 6.1 and 6.2). The run was
+target-blind: test outputs were read once, by the scoring step, after
+all outputs had been written. The set shares no task with the 500
+sources, and 114 of its 120 tasks are of the type introduced by
+ARC-AGI-2, those that appear in neither split of ARC-AGI-1.</p>
+<div id="tab:prereg">
+<table>
+<caption><strong>Table 3.</strong> Preregistered predictions and outcomes on the ARC-AGI-2 public
+evaluation set (120 tasks, 172 test inputs, no overlap with the sources,
+114 tasks of ARC-AGI-2 type).</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Prediction</th>
+<th style="text-align: left;">Outcome</th>
+<th style="text-align: left;">Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1</td>
+<td style="text-align: left;">no exact solve on ARC-AGI-2-type
+tasks</td>
+<td style="text-align: left;">0 of 114</td>
+<td style="text-align: left;">confirmed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2</td>
+<td style="text-align: left;">named abstention dominates</td>
+<td style="text-align: left;">172 of 172 test inputs</td>
+<td style="text-align: left;">confirmed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P3</td>
+<td style="text-align: left;">exact solves sparse, of the order of 0 to
+3</td>
+<td style="text-align: left;">0 of 120</td>
+<td style="text-align: left;">confirmed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P4</td>
+<td style="text-align: left;">no unsupported emission; a supported
+emission may still be wrong</td>
+<td style="text-align: left;">no emission; 0 wrong</td>
+<td style="text-align: left;">confirmed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P5</td>
+<td style="text-align: left;">any exact solve lies inside the compiled
+vocabulary</td>
+<td style="text-align: left;">no exact solve</td>
+<td style="text-align: left;">vacuously consistent</td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Result 5.1 (Public evaluation).</strong> On the ARC-AGI-2
+public evaluation set the fragment made no wrong emission and abstained
+by name on all 172 test inputs. Four of the five preregistered
+predictions were confirmed and the fifth was vacuously consistent; the
+falsifier recorded in advance, an exact solve on an ARC-AGI-2-type task,
+did not occur.</p>
+</blockquote>
+<p>The result is what RT predicts for a gated reasoner with a fixed
+vocabulary and no extension or identification function facing tasks
+built to need new abstractions (source: RT, Prediction 6.2). At the
+external emission rates measured earlier, between about one and one and
+a half emissions per hundred tasks (1 in 111 and 9 in 588), a run of 120
+tasks with no emission has a probability between about one in six and
+one in three. Its value is the zero in the wrong column: a system that
+does not know the answer to a task of this kind says so, on every input,
+and is never confidently wrong.</p>
+<p>The linked Kaggle code submission (ID 57916827) runs the same frozen
+chain under the official contract; its leaderboard score is 0.00,
+consistent with the public-evaluation result. A demonstration of the
+chain on the 500 sources and the 12 external solves, with its trace, is
+described in Appendix B; its numbers are demonstration output, not
+evidence of transfer.</p>
+</section>
+<section id="sec:errors" class="level1">
+<h2>6 What was got wrong</h2>
+<p>The errors below are part of the result. Each is stated with what
+happened, how it was found, and what it did to the numbers.</p>
+<blockquote>
+<p><strong>Error 6.1 (Recoveries counted as transfer).</strong> On 29
+July, tasks recovered retrospectively by a later version of the system
+were summed into the prospective transfer curve, and the error was
+repeated on the tasks that had originated the recovering rules. It was
+found the same day; the task-disjoint curve was corrected to 8 of 23,
+the guardrail separating evaluation tasks from origin tasks was made
+executable, and the curve ended at 8 of 63.</p>
+</blockquote>
+<p>The slip is the one RT’s boundary function exists to prevent (source:
+RT, Irreducible function 4.3), and it is the reason every transfer
+number in this paper is measured on a complement fixed before the run
+was built.</p>
+<blockquote>
+<p><strong>Error 6.2 (The large run was never measured).</strong> The
+A325 run, 325 sources reproduced exactly and an expectation of 100 to
+160 exact on its 675-task complement written in advance, was run on 3
+August and returned 0 of 675. The result was declared invalid: an
+activation filter required equality of the full task profile and
+excluded all 325 compositions on 564 of the 675 tasks. A separate
+full-scan diagnosis, stopped at 347 of 675 tasks with 7 exact, 1 wrong
+and 339 abstentions, found the deeper cause: the release declared active
+was the lossless reconstruction of the sources, whose compositions had
+no bindings and support one, so nothing could be reused. The run was
+rebuilt as families, 632 hierarchical factors and 322 parameterised
+controls; its source gate was restarted and never completed. A325 was
+never measured on its complement.</p>
+</blockquote>
+<p>The second cause is Result 9.2 met again: a release that reconstructs
+its sources exactly need not transfer anything. The cost is that the
+question the run was built to answer, what one compilation larger than
+100 tasks transfers, has no measurement (Section 10).</p>
+<blockquote>
+<p><strong>Error 6.3 (Cohorts that contained tasks already
+solved).</strong> The later runs were built on blocks of 100 that
+excluded earlier runs’ sources but not the tasks earlier runs had
+already solved outside their sources. Of each run’s 100 sources, 0, 11,
+16, 17 and 24 had already been solved by an earlier run; and a growing
+part of each run’s transfer fell inside earlier runs’ sources. The
+per-run transfer stayed near forty to sixty per hundred, while the tasks
+new to the project fell from 40 to 4 (Figure 3).</p>
+</blockquote>
+<figure id="fig:cohorts">
+
+<figcaption><strong>Figure 3.</strong> Transfer of each run outside its own 100 sources, in
+historical order, split by what was already known when it was built. The
+bar length, 40 to 63, is the run’s transfer; only the green part was
+new. The right column counts the run’s own sources that an earlier run
+had already solved. Of the 80 tasks that were new when found, 68 were
+later taken as sources of a later run, which is why the five runs
+together reach 12 tasks beyond all sources. <em>(Diagram; see the PDF: <a href="a-fragment-of-kiafura-on-arc-agi-2.pdf">a-fragment-of-kiafura-on-arc-agi-2.pdf</a>)</em></figcaption>
+</figure>
+<p>The error is in the choice of cohorts, not in the method of the runs:
+each run, measured against its own sources, transferred as the first
+did. What it cost is visible in the union. The five runs reach 131
+distinct tasks outside their own blocks, 119 of them inside another
+run’s block, and 12 beyond all 500 sources.</p>
+<blockquote>
+<p><strong>Error 6.4 (No arbitration among runs).</strong> The
+historical evaluator turned any disagreement among runs into abstention,
+and the experiment that replaced it with strict consensus of all runs
+was stopped as an interpretation error: consensus is not availability.
+On its preserved log, the tasks lost to consensus are exactly the tasks
+on which one of two disagreeing answers was right (Result 7.2).</p>
+</blockquote>
+<p>Section 7 measures this error together with the other fixed rules
+that were tried in place of a choice.</p>
+<blockquote>
+<p><strong>Error 6.5 (A detour into a universal compiler).</strong>
+Between 8 and 14 September, the hand-guided compilation of runs was to
+be replaced by a universal deterministic compiler, in seven stages. It
+was closed as a scope error: what made the runs transfer was craft in
+the choice of families, not a generic lowering. The large single run was
+not resumed after it, and development stopped on 18 September.</p>
+</blockquote>
+</section>
+<section id="sec:two" class="level1">
+<h2>7 Fixed rules for choosing</h2>
+<p>When more than one answer reproduces the demonstrations, something
+must choose. The fragment has no organ for it. During development the
+choice was delegated to fixed rules, each applied to frozen material,
+and each is measured here; Table 4 collects them. Every rule that asked
+an answer for more than one witness, more candidates supporting it or
+more runs agreeing on it, raised the abstentions and destroyed correct
+answers.</p>
+<div id="tab:rules">
+<table>
+<caption><strong>Table 4.</strong> Fixed rules tried in place of a choice among compatible
+answers. Counts are single-answer and whole-task, on frozen material;
+training-pool sets are public data with recorded exposure.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Rule</th>
+<th style="text-align: left;">Where</th>
+<th style="text-align: left;">Without the rule</th>
+<th style="text-align: left;">With the rule</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">At least two supporting candidates</td>
+<td style="text-align: left;">fresh development set, 588 tasks</td>
+<td style="text-align: left;">7 exact, 2 wrong, 579 abstained</td>
+<td style="text-align: left;">2 exact, 0 wrong, 586 abstained: 5 of 7
+correct lost</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Agreement of all runs</td>
+<td style="text-align: left;">five runs, 863 tasks of the training
+pool</td>
+<td style="text-align: left;">448 tasks solved by at least one run</td>
+<td style="text-align: left;">438 exact, 2 wrong, 423 abstained: the 10
+conflicts lost, one answer right in each</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Majority of runs</td>
+<td style="text-align: left;">task <code>aabf363d</code></td>
+<td style="text-align: left;">four runs, two answers</td>
+<td style="text-align: left;">the wrong answer, three votes to one</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Two answers per test input</td>
+<td style="text-align: left;">five runs, 1,076 test inputs</td>
+<td style="text-align: left;">conflicts abstained</td>
+<td style="text-align: left;">every emitted class kept, regret 0; per
+run, no task added</td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Result 7.1 (Support is not a selector).</strong> On the fresh
+development set, a rule that emits only when at least two candidates
+reproduce the demonstrations removed both wrong emissions and five of
+the seven correct ones (7 exact, 2 wrong before; 2 exact, 0 wrong
+after).</p>
+</blockquote>
+<blockquote>
+<p><strong>Result 7.2 (Consensus abstains on the right answer).</strong>
+Under strict consensus of the five runs, ten tasks ended in conflict. In
+all ten, exactly two distinct complete predictions existed, and one of
+them was correct on every test input of the task. Consensus abstained on
+all ten; under the official contract all ten score.</p>
+</blockquote>
+<blockquote>
+<p><strong>Result 7.3 (Majority is not identification).</strong> On task
+<code>aabf363d</code>, runs A100, A4 and A5 emitted the same wrong
+answer, and A2 emitted the correct one. A majority vote would have
+emitted the error with three votes to one.</p>
+</blockquote>
+<p>The official contract is the one rule that lost nothing, because it
+does not choose: with two slots, a disagreement between two complete
+answers is kept whole. It cannot do more. Table 5 gives, in the unit
+used throughout, the further tasks each run solved beyond its own 100
+sources under one answer and under two.</p>
+<div id="tab:two">
+<table>
+<caption><strong>Table 5.</strong> Further tasks solved by each frozen run beyond its own 100
+sources, under one answer and under the two answers of the official
+contract; and the five runs together, beyond all 500 sources.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Run</th>
+<th style="text-align: left;">One answer</th>
+<th style="text-align: left;">Two answers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A100</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;">44</td>
+<td style="text-align: left;">44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A300</td>
+<td style="text-align: left;">39</td>
+<td style="text-align: left;">39</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A4</td>
+<td style="text-align: left;">51</td>
+<td style="text-align: left;">51</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A5</td>
+<td style="text-align: left;">63</td>
+<td style="text-align: left;">63</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Five runs, beyond all sources</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">12</td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Result 7.4 (Two slots keep, they do not choose).</strong>
+With two answers instead of one, every run solved exactly the tasks it
+solved with one: about forty further tasks per hundred compiled, 39 to
+63, the same tasks. No test input ever had more than two emitted
+classes. The second slot is filled only by another run’s disagreement,
+never by an alternative a run holds of its own.</p>
+</blockquote>
+<p>Each frozen run returns at most one class per input, the class it was
+compiled to return. A second attempt is worth something only to a system
+that holds alternatives at the moment of the task and ranks them.</p>
+<section id="what-the-rules-show." class="level4">
+<h5>What the rules show.</h5>
+<p>The working hypothesis of the project was that reasoning could be
+frozen into static memory, so that compiled reuse would do the work of a
+reasoner. Static memory carried about forty further tasks for every
+hundred compiled (Result 9.1), and the gate kept almost every emission
+exact. Choice did not freeze. Support, consensus and majority are all
+functions of the same evidence the candidates were fitted to, and each
+of them, applied as a fixed rule, traded correct answers for abstentions
+or would have emitted an error. RT states why no such rule can do
+better: when several hypotheses fit the evidence, fit cannot choose
+among them, and whatever does must carry information the evidence lacks,
+a prior over hypotheses held before the task (source: RT, Theorems 4.1
+and 4.2, Irreducible function 4.1). That is the reasoner of the Kiafura
+design (source: Kiafura, Hypothesis 6.1): small, on a processor, ranking
+compatible answers, filling the second slot with an alternative of its
+own, and making runs composable without consensus. On the material of
+this paper the answers it can recover are those of Table 4 and the
+conflict inside A5 of Section 8; the larger loss is in generation
+(Section 8). The reasoner is therefore the next organ, necessary and not
+sufficient, and Section 10 fixes the test it must pass.</p>
+</section>
+</section>
+<section id="sec:loss" class="level1">
+<h2>8 Where the answers are lost</h2>
+<section id="the-instrument" class="level2">
+<h3>8.1 The instrument</h3>
+<p>For a test input with correct answer <span
+class="math inline">\(y^\ast\)</span>, let <span
+class="math inline">\(U\)</span> be the set of distinct output classes
+the system generates and keeps as admissible, and <span
+class="math inline">\(A_k\subseteq U\)</span> the classes it emits under
+a contract of <span class="math inline">\(k\)</span> answers. RT defines
+availability <span class="math inline">\(C=\Pr(y^\ast\in U)\)</span>,
+identification quality <span class="math inline">\(Q_k=\Pr(y^\ast\in
+A_k\mid y^\ast\in U)\)</span> and success <span
+class="math inline">\(S=C\cdot Q_k\)</span> (source: RT, Section 5). The
+gap <span class="math inline">\(1-C\)</span> is a generation loss and
+the gap <span class="math inline">\(C-S\)</span> an identification loss;
+the multiplicity <span class="math inline">\(K=|U|\)</span> says how
+often identification is needed. Here <span
+class="math inline">\(k=2\)</span>. The instrument applies at two
+levels: at the level of what the runs emitted, which is fully preserved,
+and at the level of the candidates inside each run, which is preserved
+only in part.</p>
+</section>
+<section id="at-the-level-of-emissions" class="level2">
+<h3>8.2 At the level of emissions</h3>
+<p>Table 6 gives the official-contract rescore as runs are added.</p>
+<div id="tab:prefix">
+<table>
+<caption><strong>Table 6.</strong> The same frozen emissions under the official two-answer
+contract, as runs are added. Training pool, 1,076 test inputs; counts
+include the compiled sources. <span class="math inline">\(K\)</span> is
+the number of distinct emitted classes per test input; regret is the
+number of inputs where some run emitted the correct class and the two
+slots did not keep it.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Runs</th>
+<th style="text-align: left;">Whole tasks /1000</th>
+<th style="text-align: left;">Test inputs /1076</th>
+<th style="text-align: left;"><span
+class="math inline">\(K=0/1/2/{&gt;}2\)</span></th>
+<th style="text-align: left;">Regret</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A100, A2</td>
+<td style="text-align: left;">249</td>
+<td style="text-align: left;">263</td>
+<td style="text-align: left;">807 / 266 / 3 / 0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">+ A300</td>
+<td style="text-align: left;">339</td>
+<td style="text-align: left;">358</td>
+<td style="text-align: left;">711 / 360 / 5 / 0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">+ A4</td>
+<td style="text-align: left;">432</td>
+<td style="text-align: left;">457</td>
+<td style="text-align: left;">616 / 451 / 9 / 0</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">+ A5</td>
+<td style="text-align: left;">512</td>
+<td style="text-align: left;">539</td>
+<td style="text-align: left;">534 / 531 / 11 / 0</td>
+<td style="text-align: left;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>At emission level <span class="math inline">\(K\)</span> never
+exceeds two, so the contract keeps every emitted class and regret is
+zero: <span class="math inline">\(Q_2=1\)</span> and <span
+class="math inline">\(S=C\)</span>. Availability rises at every step, as
+it must when sets of candidates are pooled (source: RT,
+Proposition 5.3). Figure 4 shows where the 1,076 test inputs end: the
+loss is entirely in what was never emitted.</p>
+<figure id="fig:slots">
+
+<figcaption><strong>Figure 4.</strong> Where the 1,076 training-pool test inputs end under the
+official contract, five runs. Every class the runs emitted was kept; the
+loss is entirely in what was never emitted. Interruptions and errors are
+resource states, kept apart from abstentions. Counts include the
+compiled sources. <em>(Diagram; see the PDF: <a href="a-fragment-of-kiafura-on-arc-agi-2.pdf">a-fragment-of-kiafura-on-arc-agi-2.pdf</a>)</em></figcaption>
+</figure>
+</section>
+<section id="identification-compatible-answers-that-were-not-chosen"
+class="level2">
+<h3>8.3 Identification: compatible answers that were not chosen</h3>
+<p>The identification loss appears one step earlier than the slots,
+inside the procedure that turns candidates into emissions, and the
+witnesses of Section 7 are its instances. The ten conflicts of
+Result 7.2 are the case <span class="math inline">\(K=k=2\)</span> of
+RT’s identification theorem: when the compatible classes are no more
+than the answers allowed, no information is needed (source: RT,
+Theorem 4.2). The same occurs inside a single run: on task
+<code>aedd82e4</code>, run A5 reached two distinct
+demonstration-compatible regions and abstained rather than choose.</p>
+<p>A vote over generators that see the same evidence carries no
+information about the answer beyond what they already share; runs
+compiled by the same method share families, conventions and biases, and
+agree through them (source: RT, Proposition 4.1 and Prediction 6.3).
+Agreement is a prior, and a vote converges to it (Result 7.3). Any
+system that selects among sampled programs or answers by agreement
+inherits this. Support fails for a related reason: correct and incorrect
+emissions shared the same low-support regime, so support frequency could
+not tell them apart (Result 7.1; source: RT, Proposition 7.5). What the
+reasoner of Section 7 must use is information that neither the
+demonstrations, nor agreement, nor support contain.</p>
+</section>
+<section id="generation-answers-that-never-survived" class="level2">
+<h3>8.4 Generation: answers that never survived</h3>
+<p>Most abstentions are not of this kind. An audit of A100 on its
+complement covers its 856 abstentions. On every one the run generated
+and checked candidates, 46,899 in all, a median of 39 per task and a
+maximum of 1,618. On 855 of the 856, no candidate reproduced the
+demonstrations; on one, a compatible candidate existed and was rejected
+in conflict.</p>
+<blockquote>
+<p><strong>Result 8.1 (Abstention was not empty generation).</strong> On
+every task it left unresolved, the A100 run generated and evaluated
+candidates (median 39 per task). On all but one, none reproduced the
+demonstrations. Abstention was a failure of the generated hypotheses to
+fit, not an absence of generation and not a guess withheld.</p>
+</blockquote>
+<p>A controlled measurement points to the vocabulary. Measured on the
+bare operator vocabulary rather than on a compiled run (A100 reaches 40
+of its 900 through compiled multi-step factors), all 25 single-step
+operators made the correct output reachable for 35 of 900 tasks, and
+adding operators of the same kind did not raise that ceiling;
+compositions of depth two produced some gains at substantial cost and
+are unresolved. Rules composed from the fragment’s own operators were
+expressible in its vocabulary and still out of reach of its single-step
+procedure (source: RT, Theorem 5.1). What turns this loss into success
+is a larger reachable closure, by new vocabulary or by composition, not
+a better choice among what was generated (Section 9).</p>
+</section>
+<section id="what-could-not-be-measured" class="level2">
+<h3>8.5 What could not be measured</h3>
+<p>The audit preserved, for each task, how many candidates each family
+produced and evaluated, but not the output each candidate gave on the
+test input. Without those outputs, the number of distinct classes inside
+a run and the presence of the correct class among rejected candidates
+cannot be recovered without running the programs again, which the
+evaluation boundary of this work excludes. The decomposition <span
+class="math inline">\(S=C\cdot Q_2\)</span> is therefore measured at
+emission level and bounded at candidate level: per unresolved task,
+<span class="math inline">\(K\)</span> is at most the number of
+candidates. The remedy costs nothing at run time: record, for every
+candidate, the task, the test input and an identifier of its output
+class. The Kiafura design makes this a rule (source: Kiafura, Design
+rule 12.1).</p>
+</section>
+</section>
+<section id="sec:transfer" class="level1">
+<h2>9 Transfer and its boundary</h2>
+<section id="each-run-on-its-own-complement" class="level2">
+<h3>9.1 Each run on its own complement</h3>
+<div id="tab:runs">
+<table>
+<caption><strong>Table 7.</strong> Each frozen run on its own sources and on its 900-task
+complement, single-answer contract. Public training data with recorded
+exposure.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Run</th>
+<th style="text-align: left;">Source gate</th>
+<th style="text-align: left;">Further tasks solved</th>
+<th style="text-align: left;">Wrong</th>
+<th style="text-align: left;">Abstained</th>
+<th style="text-align: left;">Further per 100 compiled</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A100</td>
+<td style="text-align: left;">100/0/0</td>
+<td style="text-align: left;">40</td>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">856</td>
+<td style="text-align: left;">40</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;">100/0/0</td>
+<td style="text-align: left;">44</td>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">851</td>
+<td style="text-align: left;">44</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A300</td>
+<td style="text-align: left;">100/0/0</td>
+<td style="text-align: left;">39</td>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">855</td>
+<td style="text-align: left;">39</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A4</td>
+<td style="text-align: left;">100/0/0</td>
+<td style="text-align: left;">51</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">848</td>
+<td style="text-align: left;">51</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A5</td>
+<td style="text-align: left;">100/0/0</td>
+<td style="text-align: left;">63</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">835</td>
+<td style="text-align: left;">63</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Total</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">237</td>
+<td style="text-align: left;">18</td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">mean 47</td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Result 9.1 (Reuse beyond the sources, under a gate).</strong>
+Each of the five runs, frozen after reproducing its own 100 sources
+exactly and allowed a single answer per task, solved between 39 and 63
+further tasks it had not been built from, 47 per hundred compiled on
+average. Of their 255 emissions outside their own sources, 237 were
+exact and 18 were wrong although they reproduced every demonstration. Of
+the 237 exact, 235 are tasks of ARC-AGI-1 type.</p>
+</blockquote>
+<p>The 237 of 255 says that when the gate lets an answer out it is
+usually right; the 18 say that the gate certifies support, not truth
+(source: RT, Proposition 4.2). Read per compiled task, one compilation
+of 100 verified solutions carries the system to about one and a half
+times as many tasks, which is what reusable operational memory is for
+(source: RT, Proposition 5.1).</p>
+<blockquote>
+<p><strong>Result 9.2 (Compilation, not copying, carries
+transfer).</strong> Two releases built for the same cohort both
+reproduced it exactly. The one that stored complete source trajectories
+transferred to no task outside its sources; the one compiled into
+anti-unified parametric factors did.</p>
+</blockquote>
+<p>This is RT’s theorem that reconstruction does not imply transfer,
+observed on one gate (source: RT, Theorem 4.4); Error 6.2 met it a
+second time. A perfect source gate is a necessary check, not a measure
+of quality.</p>
+</section>
+<section id="beyond-all-sources-the-boundary" class="level2">
+<h3>9.2 Beyond all sources: the boundary</h3>
+<p>The 500 training-pool tasks outside all five blocks are the hardest
+external test on the training pool, and the five runs solve 12 of them.
+The type of the task decides: 300 of the 500 also belong to ARC-AGI-1
+and 200 do not.</p>
+<div id="tab:type">
+<table>
+<caption><strong>Table 8.</strong> Outcomes on the 500 training-pool tasks outside all compiled
+sources, by task type. ARC-AGI-2 type: in neither split of
+ARC-AGI-1.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Outcome</th>
+<th style="text-align: left;">ARC-AGI-1 type (300)</th>
+<th style="text-align: left;">ARC-AGI-2 type (200)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Exact</td>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wrong</td>
+<td style="text-align: left;">0</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Semantic abstention</td>
+<td style="text-align: left;">280</td>
+<td style="text-align: left;">185</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Time limit</td>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Execution error</td>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">6</td>
+</tr>
+</tbody>
+</table>
+</div>
+<blockquote>
+<p><strong>Result 9.3 (The novelty boundary).</strong> Beyond all
+compiled sources, every exact solve is a task of ARC-AGI-1 type (12 of
+300) and none is of ARC-AGI-2 type (0 of 200). The public evaluation
+set, 114 of whose 120 tasks are of ARC-AGI-2 type, confirms the same
+boundary prospectively (Result 5.1).</p>
+</blockquote>
+<p>RT predicted this boundary before it was measured: a reasoner with a
+fixed compiled grammar and no extension function transfers to tasks that
+recombine what it has, and not to tasks that need new abstractions
+(source: RT, Prediction 6.1 and Irreducible function 4.4). The boundary
+concerns autonomous reach, not what can be compiled: 33 ARC-AGI-2-type
+tasks are among the sources the runs reproduce exactly.</p>
+</section>
+<section id="vocabulary-not-experience" class="level2">
+<h3>9.3 Vocabulary, not experience</h3>
+<blockquote>
+<p><strong>Result 9.4 (Transfer grows with vocabulary).</strong> With 25
+operational schemas held fixed, releases compiled from 5, 12, 25 and 50
+sources produced no exact solve on the fresh development set, and one
+compiled from 100 sources produced 3. Adding three new parametric
+schemas, from three further sources, raised the result from 3 to 7 exact
+with no new wrong emission.</p>
+</blockquote>
+<p>More experience inside a fixed vocabulary mostly adds validation; new
+vocabulary adds reach. The new schemas were designed by the developer,
+so autonomous grammar extension is not shown; what is shown is that the
+variable that moves transfer is the vocabulary, the function RT’s
+conjecture on grammar extension names (source: RT, Conjecture 4.1).</p>
+</section>
+</section>
+<section id="sec:next" class="level1">
+<h2>10 How the work was to continue</h2>
+<p>The record fixes what the next steps were, and in what order. Each is
+a measurement with its outcome open; none is claimed. Steps 3 and 4 come
+first in time: they are the cheapest, and RT bounds their gain in
+advance.</p>
+<ol>
+<li><p><strong>Cohorts that exclude everything already solved.</strong>
+Each new block of 100 is drawn from tasks that neither an earlier source
+nor an earlier transfer has reached, so that no source slot is spent on
+a solved task (Error 6.3). The project’s own projection was about 140
+tasks reached per clean block, its 100 sources and about 40 beyond,
+which would exhaust the 1,000-task pool after about seven blocks. It is
+a projection from one run and the per-run law; it is the hypothesis such
+cohorts would test, and Figure 3 is its baseline.</p></li>
+<li><p><strong>One large run, measured once.</strong> A single run
+compiled from 325 tasks, and then from about 750, measured on its
+complement with the expectation written in advance, as A325 was to be
+(100 to 160 exact on 675). It answers what the five runs of 100 cannot:
+whether one joint compilation transfers more per compiled task than
+separate ones, and whether it holds less ambiguity, since conflicts
+inside one run are resolved at compilation rather than at emission. RT’s
+accounting rule requires the comparison at fixed evidence, one run of
+500 against five of 100 under the same procedure and budget (source: RT,
+Section 5).</p></li>
+<li><p><strong>A small reasoner that chooses.</strong> A ranker that
+runs on a processor and orders compatible classes by a prior learned
+only from the machine’s own verified material (source: Kiafura,
+Hypothesis 6.1). Its protocol is fixed: learn on one run’s frozen
+labels, rank another run’s candidates, evaluate, reverse the roles, and
+compare with support counts, description length and chance; the support
+rule already fails it (Result 7.1). It fills the second slot with
+something other than another run’s answer, the use Result 7.4 showed
+static memory cannot make.</p></li>
+<li><p><strong>Both together</strong>, with the census of Section 8
+recorded from the first candidate, so that each gain is attributed to
+generation or to identification.</p></li>
+<li><p><strong>Vocabulary growth under verification.</strong> The
+generation loss is a vocabulary loss (Result 9.4). An organ that
+proposes and verifies new families is the step after the reasoner, and
+the novelty boundary of Result 9.3 is its test.</p></li>
+</ol>
+<p>RT gives the yardstick for every step: the generation term and the
+identification term of the cost floor (source: RT, Conjecture 5.2). An
+organ is worth adding when it moves one of them on fresh tasks, and the
+instrument of Section 8 says which.</p>
+</section>
+<section id="sec:related" class="level1">
+<h2>11 Related work</h2>
+<section id="arc-and-its-leading-approaches." class="level4">
+<h5>ARC and its leading approaches.</h5>
+<p>ARC was introduced to measure skill-acquisition efficiency relative
+to priors <span class="citation"
+data-cites="chollet2019measure">(François Chollet 2019)</span>;
+ARC-AGI-2 raises the share of tasks that need new abstractions and keeps
+the two-answer contract <span class="citation"
+data-cites="chollet2025arcagi2">(Francois Chollet et al. 2025)</span>.
+The ARC Prize reports describe the leading approaches: program synthesis
+guided by language models, test-time training, and refinement loops
+driven by feedback <span class="citation"
+data-cites="chollet2024arc chollet2026arc">(François Chollet et al.
+2024, 2026)</span>. SOAR improves a language model by evolutionary
+program synthesis and learning from its own search <span
+class="citation" data-cites="pourcel2025selfimproving">(Pourcel, Colas,
+and Oudeyer 2025)</span>. The Tiny Recursive Model reaches strong ARC
+results with a seven-million-parameter network trained from scratch
+<span class="citation"
+data-cites="jolicoeurmartineau2025less">(Jolicoeur-Martineau
+2025)</span>. CompressARC solves puzzles at inference time by minimising
+description length with no pretraining <span class="citation"
+data-cites="liao2025arcagi">(Liao and Gu 2025)</span>, the closest in
+spirit to a reasoner that brings no language and no pretrained weights.
+All of these generate and select within one learned or searched system;
+none reports transfer per compiled task or its losses split into
+generation and identification.</p>
+</section>
+<section id="programs-libraries-and-grammars." class="level4">
+<h5>Programs, libraries and grammars.</h5>
+<p>DreamCoder grows a library of reusable abstractions by wake and sleep
+<span class="citation" data-cites="Ellis_2021">(Ellis et al.
+2021)</span>; the fragment’s families are a hand-built analogue, and its
+finding that transfer follows vocabulary is the empirical side of the
+same idea. Hand-written domain-specific languages and procedural
+generators for ARC <span class="citation"
+data-cites="hodel2024addressing">(Hodel 2024)</span> supply the
+within-grammar reference against which the novelty boundary is read.</p>
+</section>
+<section id="selection-and-abstention." class="level4">
+<h5>Selection and abstention.</h5>
+<p>Selective prediction makes abstention a threshold on confidence <span
+class="citation" data-cites="geifman2017selective">(Geifman and El-Yaniv
+2017)</span>; here it is an output of a gate that verifies claims.
+Self-consistency selects by majority over sampled reasoning paths <span
+class="citation" data-cites="wang2022selfconsistency">(Wang et al.
+2022)</span>; repeated sampling raises coverage while voting saturates
+<span class="citation" data-cites="brown2024large Chen_2024">(Brown et
+al. 2024; L. Chen et al. 2024)</span>, which RT’s voting proposition
+explains and Result 7.3 witnesses directly. Identification from finite
+examples is a classical problem <span class="citation"
+data-cites="Gold_1967">(Gold 1967)</span>; the two-answer contract is a
+pass@<span class="math inline">\(k\)</span> instance <span
+class="citation" data-cites="chen2021evaluating">(M. Chen et al.
+2021)</span>.</p>
+</section>
+</section>
+<section id="sec:scope" class="level1">
+<h2>12 Scope</h2>
+<p>This paper reports a fragment of a design, not the design, and a
+project’s record, not a finished system. Its claims are those of
+Table 9; the architecture is argued in Kiafura and the theorems used
+here are proved in RT. Developer intervention is part of the entity to
+which the frozen runs’ capability is attributed. Training-pool
+measurements are on public data with recorded exposure and are not
+estimates of private ARC-AGI-2 accuracy. The fragment’s value on hidden
+tasks is the leaderboard entry and the public-evaluation run; its value
+for the field is the measurement, made possible by a design in which
+generation, verification and choice are separate parts that can be
+counted one by one.</p>
+<div id="tab:claims">
+<table>
+<caption><strong>Table 9.</strong> Status of the claims of this paper.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Claims</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Measured</td>
+<td style="text-align: left;">per-run transfer (Result 9.1); public
+evaluation and predictions (Result 5.1); fixed rules for choosing and
+one answer against two (Table 4, Results 7.1, 7.2, 7.3 and 7.4);
+emission-level instrument (Table 6); abstention atlas (Result 8.1); copy
+against compilation (Result 9.2); boundary (Result 9.3); vocabulary
+(Result 9.4); the five errors and their effects (Section 6)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bounded</td>
+<td style="text-align: left;">candidate-level <span
+class="math inline">\(K\)</span> and <span
+class="math inline">\(C\)</span> (Section 8)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Explained by RT</td>
+<td style="text-align: left;">every result above is read through a
+proved result or a prediction of RT, cited where used</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Projected, not measured</td>
+<td style="text-align: left;">about 140 tasks reached per clean block,
+the pool exhausted after about seven; 100 to 160 exact for the A325
+run</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Not shown</td>
+<td style="text-align: left;">that a small reasoner closes the
+identification gap; autonomous vocabulary extension; one joint run
+against five; any energy figure; accuracy on private ARC-AGI-2
+tasks</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sec:conclusion" class="level1">
+<h2>13 Conclusion</h2>
+<p>A small part of Kiafura, compiled operational memory behind a
+fail-closed gate, was built, frozen and measured on ARC-AGI-2. Each
+frozen run solved about forty further tasks for every hundred compiled,
+with one answer, and almost every answer it gave outside its sources was
+exact; on the public evaluation set four of five preregistered
+predictions were confirmed, the fifth was vacuously consistent, and no
+emission was wrong. Static memory carried transfer; it did not carry
+choice: every fixed rule that chose among compatible answers lost
+correct ones. Choosing needs information the demonstrations do not
+contain, and the next organ is the reasoner that brings it, whose gain
+Reasoning Theory bounds in advance.</p>
+</section>
+<section id="app:prov" class="level1">
+<h2>A Provenance</h2>
+<p>Every number above is read from a frozen artifact of the project’s
+repositories or from its dated log; nothing was recomputed by running a
+solver. Table 10 gives the source of each group. Retrospective analyses
+performed for this paper (the cohort decomposition, the census bounds,
+the type tabulation and the check of the public-evaluation run) re-read
+frozen files only, and their scripts and outputs are kept with the
+project.</p>
+<div id="tab:prov">
+<table>
+<caption><strong>Table 10.</strong> Where the numbers come from.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Numbers</th>
+<th style="text-align: left;">Frozen source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">History, Table 2, Figure 2; Errors 6.1,
+6.2 and 6.5</td>
+<td style="text-align: left;">the project’s dated development log, with
+the hashes of every release and result it names</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Public evaluation, Table 3</td>
+<td style="text-align: left;">preregistration committed 2026-11-02
+before the run; outputs, trace and scores of the run</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Per-run transfer, Table 7</td>
+<td style="text-align: left;">transfer results of each run; five-run
+identification audit of 2026-09-15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Cohort decomposition, Figure 3</td>
+<td style="text-align: left;">source splits of the five runs and their
+final emissions, re-read against the targets</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">One against two, Table 5: per-run exact
+sets reproduced unchanged in the two-answer audits of the runs; Table 6,
+Figure 4</td>
+<td style="text-align: left;">cumulative two-answer audit of the five
+runs, with deterministic replay</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Consensus, conflicts, majority
+counterexample, Error 6.4, Table 4</td>
+<td style="text-align: left;">preserved log of the interrupted consensus
+experiment (863 tasks)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Intra-run conflict
+<code>aedd82e4</code></td>
+<td style="text-align: left;">A5 transfer and union results</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Abstention atlas (46,899; median 39)</td>
+<td style="text-align: left;">A100 abstention atlas and family
+checkpoint</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Boundary, Table 8</td>
+<td style="text-align: left;">retained grids against ARC-AGI-1
+membership of task identifiers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fresh set, support rule, vocabulary,
+single-step ceiling</td>
+<td style="text-align: left;">development audit of 2026-08-14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Copy against compilation</td>
+<td style="text-align: left;">development audit of 2026-08-13</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The external solves beyond all sources are the tasks
+<code>ad7e01d0</code>, <code>bc4146bd</code>, <code>c48954c1</code>,
+<code>ce8d95cc</code>, <code>e133d23d</code>, <code>e345f17b</code>,
+<code>e41c6fd3</code>, <code>e88171ec</code>, <code>e99362f0</code>,
+<code>ed98d772</code>, <code>f45f5ca7</code> and <code>f823c43c</code>,
+all in the ARC-AGI-1 evaluation split. The ten preserved conflicts are
+<code>1b2d62fb</code>, <code>3428a4f5</code>, <code>39a8645d</code>,
+<code>5582e5ca</code>, <code>6430c8c4</code>, <code>aabf363d</code>,
+<code>b230c067</code>, <code>bb43febb</code>, <code>d9fac9be</code> and
+<code>dbc1a6ce</code>.</p>
+</section>
+<section id="app:demo" class="level1">
+<h2>B The demonstration</h2>
+<p>The chain behind the linked entry was packaged byte for byte from the
+frozen inference and gate code, with light glue for input, output, the
+two-slot format and the trace, and with every packaged file hashed. It
+reads demonstrations and test inputs only. Run on the 500 sources and
+the 12 external solves, 512 tasks and 539 test inputs, it gave 501 tasks
+with a single verified class and 11 with two distinct classes, each
+placed in the two slots. Task <code>aabf363d</code> is among the eleven,
+and A5’s abstention on <code>aedd82e4</code> reproduces. These are
+demonstration output on tasks already solved, not evidence of transfer:
+they show that the chain runs end to end, target-blind, on a processor,
+and that the two-slot output keeps a disagreement visible instead of
+collapsing it into silence.</p>
+<h2 id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-brown2024large" class="csl-entry" role="listitem">
+Brown, Bradley, Jordan Juravsky, Ryan Ehrlich, Ronald Clark, Quoc V. Le,
+Christopher Ré, and Azalia Mirhoseini. 2024. <span>“Large
+<span>Language</span> <span>Monkeys</span>: <span>Scaling</span>
+<span>Inference</span> <span>Compute</span> with <span>Repeated</span>
+<span>Sampling</span>.”</span> <em>arXiv Preprint arXiv:2407.21787</em>.
+<a
+href="https://doi.org/10.48550/arXiv.2407.21787">https://doi.org/10.48550/arXiv.2407.21787</a>.
+</div>
+<div id="ref-Chen_2024" class="csl-entry" role="listitem">
+Chen, Lingjiao, Jared Davis, Boris Hanin, Peter Bailis, Ion Stoica,
+Matei Zaharia, and James Zou. 2024. <span>“Are More <span>LLM</span>
+Calls All You Need? Towards the Scaling Properties of Compound
+<span>AI</span> Systems.”</span> In <em>Advances in Neural Information
+Processing Systems 37</em>, 45767–90. NeurIPS 2024. Neural Information
+Processing Systems Foundation, Inc. (NeurIPS). <a
+href="https://doi.org/10.52202/079017-1455">https://doi.org/10.52202/079017-1455</a>.
+</div>
+<div id="ref-chen2021evaluating" class="csl-entry" role="listitem">
+Chen, Mark, Jerry Tworek, Heewoo Jun, Qi-Ming Yuan, Henrique Pondé de
+Oliveira Pinto, Jared Kaplan, et al. 2021. <span>“Evaluating
+<span>Large</span> <span>Language</span> <span>Models</span>
+<span>Trained</span> on <span>Code</span>.”</span> <em>arXiv
+Preprint</em>. <a
+href="https://doi.org/10.48550/arXiv.2107.03374">https://doi.org/10.48550/arXiv.2107.03374</a>.
+</div>
+<div id="ref-chollet2019measure" class="csl-entry" role="listitem">
+Chollet, François. 2019. <span>“On the <span>Measure</span> of
+<span>Intelligence</span>.”</span> <em>arXiv Preprint</em>. <a
+href="https://doi.org/10.48550/arXiv.1911.01547">https://doi.org/10.48550/arXiv.1911.01547</a>.
+</div>
+<div id="ref-chollet2025arcagi2" class="csl-entry" role="listitem">
+Chollet, Francois, Mike Knoop, Gregory Kamradt, Bryan Landers, and Henry
+Pinkard. 2025. <span>“<span>ARC</span>-<span>AGI</span>-2:
+<span>A</span> <span>New</span> <span>Challenge</span> for
+<span>Frontier</span> <span>AI</span> <span>Reasoning</span>
+<span>Systems</span>.”</span> <a
+href="http://arxiv.org/abs/2505.11831v2">http://arxiv.org/abs/2505.11831v2</a>.
+</div>
+<div id="ref-chollet2024arc" class="csl-entry" role="listitem">
+Chollet, François, Mike Knoop, Gregory Kamradt, and Bryan Landers. 2024.
+<span>“<span>ARC</span> <span>Prize</span> 2024: <span>Technical</span>
+<span>Report</span>.”</span> <em>arXiv Preprint</em>. <a
+href="https://doi.org/10.48550/arXiv.2412.04604">https://doi.org/10.48550/arXiv.2412.04604</a>.
+</div>
+<div id="ref-chollet2026arc" class="csl-entry" role="listitem">
+———. 2026. <span>“<span>ARC</span> <span>Prize</span> 2025:
+<span>Technical</span> <span>Report</span>.”</span> <em>arXiv
+Preprint</em>. <a
+href="https://doi.org/10.48550/arXiv.2601.10904">https://doi.org/10.48550/arXiv.2601.10904</a>.
+</div>
+<div id="ref-Ellis_2021" class="csl-entry" role="listitem">
+Ellis, Kevin, Catherine Wong, Maxwell Nye, Mathias Sablé-Meyer, Lucas
+Morales, Luke Hewitt, Luc Cary, Armando Solar-Lezama, and Joshua B.
+Tenenbaum. 2021. <span>“<span>DreamCoder</span>: Bootstrapping Inductive
+Program Synthesis with Wake-Sleep Library Learning.”</span> In
+<em>Proceedings of the 42nd ACM SIGPLAN International Conference on
+Programming Language Design and Implementation</em>, 835–50. PLDI ’21.
+ACM. <a
+href="https://doi.org/10.1145/3453483.3454080">https://doi.org/10.1145/3453483.3454080</a>.
+</div>
+<div id="ref-fiorilla2026kiafura" class="csl-entry" role="listitem">
+Fiorilla, Carmelo. 2026b. <span>“<span>Kiafura: An Externalized
+Reasoning Architecture</span>.”</span> <a
+href="https://doi.org/10.5281/zenodo.24063718">https://doi.org/10.5281/zenodo.24063718</a>.
+</div>
+<div id="ref-fiorilla2026rt" class="csl-entry" role="listitem">
+———. 2026a. <span>“<span>Reasoning Theory</span>.”</span> <a
+href="https://doi.org/10.5281/zenodo.24063714">https://doi.org/10.5281/zenodo.24063714</a>.
+</div>
+<div id="ref-geifman2017selective" class="csl-entry" role="listitem">
+Geifman, Yonatan, and Ran El-Yaniv. 2017. <span>“Selective
+<span>Classification</span> for <span>Deep</span> <span>Neural</span>
+<span>Networks</span>.”</span> In <em>Neural Information Processing
+Systems</em>. <a
+href="https://doi.org/10.48550/arXiv.1705.08500">https://doi.org/10.48550/arXiv.1705.08500</a>.
+</div>
+<div id="ref-Gold_1967" class="csl-entry" role="listitem">
+Gold, E Mark. 1967. <span>“Language Identification in the Limit.”</span>
+<em>Information and Control</em> 10 (5): 447–74. <a
+href="https://doi.org/10.1016/s0019-9958(67)91165-5">https://doi.org/10.1016/s0019-9958(67)91165-5</a>.
+</div>
+<div id="ref-hodel2024addressing" class="csl-entry" role="listitem">
+Hodel, Michael. 2024. <span>“Addressing the <span>Abstraction</span> and
+<span>Reasoning</span> <span>Corpus</span> via <span>Procedural</span>
+<span>Example</span> <span>Generation</span>.”</span> <em>arXiv
+Preprint</em>. <a
+href="https://doi.org/10.48550/arXiv.2404.07353">https://doi.org/10.48550/arXiv.2404.07353</a>.
+</div>
+<div id="ref-jolicoeurmartineau2025less" class="csl-entry"
+role="listitem">
+Jolicoeur-Martineau, Alexia. 2025. <span>“Less Is <span>More:</span>
+<span>Recursive</span> <span>Reasoning</span> with <span>Tiny</span>
+<span>Networks</span>.”</span> <em>arXiv Preprint</em>. <a
+href="https://doi.org/10.48550/arXiv.2510.04871">https://doi.org/10.48550/arXiv.2510.04871</a>.
+</div>
+<div id="ref-liao2025arcagi" class="csl-entry" role="listitem">
+Liao, Isaac, and Albert Gu. 2025.
+<span>“<span>ARC</span>-<span>AGI</span> <span>Without</span>
+<span>Pretraining</span>.”</span> <em>arXiv Preprint</em>. <a
+href="https://doi.org/10.48550/arXiv.2512.06104">https://doi.org/10.48550/arXiv.2512.06104</a>.
+</div>
+<div id="ref-pourcel2025selfimproving" class="csl-entry"
+role="listitem">
+Pourcel, Julien, Cédric Colas, and Pierre-Yves Oudeyer. 2025.
+<span>“Self-Improving <span>Language</span> <span>Models</span> for
+<span>Evolutionary</span> <span>Program</span> <span>Synthesis:</span>
+<span>A</span> <span>Case</span> <span>Study</span> on
+<span>ARC</span>-<span>AGI</span>.”</span> In <em>Proceedings of the
+42nd International Conference on Machine Learning</em>. <a
+href="https://doi.org/10.48550/arXiv.2507.14172">https://doi.org/10.48550/arXiv.2507.14172</a>.
+</div>
+<div id="ref-wang2022selfconsistency" class="csl-entry" role="listitem">
+Wang, Xuezhi, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan
+Narang, Aakanksha Chowdhery, and Denny Zhou. 2022.
+<span>“Self-Consistency <span>Improves</span> <span>Chain</span> of
+<span>Thought</span> <span>Reasoning</span> in <span>Language</span>
+<span>Models</span>.”</span> <a
+href="http://arxiv.org/abs/2203.11171v4">http://arxiv.org/abs/2203.11171v4</a>.
+</div>
+</div>
+</section>
+
+</article>
 <h2>Cite</h2><p>Fiorilla, C. (2026). <i>A Fragment of Kiafura on ARC-AGI-2: Frozen Runs, What They Transferred, and Why Static Memory Needs a Reasoner</i> [Preprint]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24063720">https://doi.org/10.5281/zenodo.24063720</a></p>
 <pre>@misc{fiorilla2026a,
   author    = {Fiorilla, Carmelo},

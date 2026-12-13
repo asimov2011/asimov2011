@@ -25,7 +25,16 @@
 body{background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,serif;max-width:46rem;margin:0 auto;padding:2rem 16px}
 a{color:var(--link);overflow-wrap:anywhere}h1{font-size:1.6rem;line-height:1.3}.meta{color:var(--mute);font-size:.95rem}
 .btn{display:inline-block;padding:.4rem .9rem;border:1px solid var(--line);border-radius:6px;margin:.3rem .4rem .3rem 0;text-decoration:none}
-li{margin-bottom:1rem}pre{white-space:pre-wrap;font-size:.85rem;border:1px solid var(--line);padding:.8rem;border-radius:6px}</style></head><body>
+li{margin-bottom:1rem}pre{white-space:pre-wrap;font-size:.85rem;border:1px solid var(--line);padding:.8rem;border-radius:6px}
+.fulltext table{border-collapse:collapse;width:100%;font-size:.85rem;display:block;overflow-x:auto}
+.fulltext th,.fulltext td{border-top:1px solid var(--line);padding:.3rem .4rem;vertical-align:top}
+.fulltext caption{text-align:left;font-size:.9rem;padding:.4rem 0}
+.fulltext blockquote{border-left:3px solid var(--line);margin:1rem 0;padding:.2rem 1rem}
+.fulltext figure{margin:1rem 0}.fulltext figcaption{font-size:.9rem;color:var(--mute)}
+.fulltext .csl-entry{margin-bottom:.5rem;font-size:.9rem}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+.fulltext .math{overflow-wrap:anywhere}</style><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
+</head><body>
 <p class="meta"><a href="../">Carmelo Fiorilla</a> · Preprint</p>
 <h1>Reasoning Theory</h1>
 <p class="meta">Carmelo Fiorilla (ORCID: <a href="https://orcid.org/0009-0008-9952-1477">https://orcid.org/0009-0008-9952-1477</a>), Independent researcher · 9 November 2026<br>
@@ -34,12 +43,2476 @@ DOI: <a href="https://doi.org/10.5281/zenodo.24063714">https://doi.org/10.5281/z
 <h2>Links</h2><ul>
 <li>PDF (this site): <a href="https://asimov2011.github.io/asimov2011/reasoning-theory/reasoning-theory.pdf">https://asimov2011.github.io/asimov2011/reasoning-theory/reasoning-theory.pdf</a></li>
 <li>DOI: <a href="https://doi.org/10.5281/zenodo.24063714">https://doi.org/10.5281/zenodo.24063714</a></li>
+<li>Full text (Markdown): <a href="https://asimov2011.github.io/asimov2011/reasoning-theory/reasoning-theory.md">https://asimov2011.github.io/asimov2011/reasoning-theory/reasoning-theory.md</a></li>
 <li>Zenodo record: <a href="https://zenodo.org/records/24063714">https://zenodo.org/records/24063714</a></li>
 <li>Zenodo PDF: <a href="https://zenodo.org/records/24063714/files/reasoning-theory.pdf">https://zenodo.org/records/24063714/files/reasoning-theory.pdf</a></li>
 <li>This page: <a href="https://asimov2011.github.io/asimov2011/reasoning-theory/">https://asimov2011.github.io/asimov2011/reasoning-theory/</a></li>
 <li>Author ORCID: <a href="https://orcid.org/0009-0008-9952-1477">https://orcid.org/0009-0008-9952-1477</a></li>
 </ul>
 <h2>Abstract</h2><p>Reasoning Theory asks what is the least a system needs in order to reason, and what reasoning costs at that minimum. It has two halves: a floor, which says what cannot be removed, and a ceiling, stated as conjecture, which says that nothing more is needed. From an operational definition and eleven axioms, separation theorems identify three functions that no reasoner can drop under a stated requirement, identification apart from fit, a gate between candidates and claims, and an evaluation boundary, and a fourth, grammar extension, that transformational novelty requires if a stated conjecture holds. The theorems make no assumption about the substrate. On cost, what remains once verified control is reused is fresh work; that this remainder is the whole irreducible cost is the central conjecture, stated in a measurable form. The theory also gives the objects with which reasoners are described and built, a reading of language models in the same terms, and, for each conjecture, the experiment that would settle it. If the central conjecture holds, a system built to that minimum would leave nothing in its reasoning to optimise.</p>
+<h2 id="full-text">Full text</h2>
+<p class="meta">Complete text of the preprint as published on 9 November 2026: the same text as the PDF, converted from its LaTeX source. Diagrams are in the PDF.<br>
+PDF: <a href="https://asimov2011.github.io/asimov2011/reasoning-theory/reasoning-theory.pdf">https://asimov2011.github.io/asimov2011/reasoning-theory/reasoning-theory.pdf</a><br>Plain text (Markdown): <a href="https://asimov2011.github.io/asimov2011/reasoning-theory/reasoning-theory.md">https://asimov2011.github.io/asimov2011/reasoning-theory/reasoning-theory.md</a></p>
+<article class="fulltext">
+<section id="sec:intro" class="level1">
+<h2>1 Introduction</h2>
+<p>Reasoning Theory (RT) is a theory of reasoning: it asks what is the
+least a system needs in order to reason, and what reasoning costs at
+that minimum. It has two halves. The <em>floor</em> says what cannot be
+removed: functions without which a system fails at a predictable point,
+and a cost below which a solution is not reachable. The <em>ceiling</em>
+says that nothing more is needed: that the floor functions, run at the
+floor cost, suffice. The floor of function is proved in this paper under
+RT’s definitions, except grammar extension, which rests on a conjecture;
+the floor of cost is proved where it says what cannot be reached and
+what reuse saves, and conjectured where it says what remains. The
+ceiling is stated as conjectures, with the experiments that would settle
+them. Where the two meet is the minimum, and a reasoner built there
+would have nothing left to optimise in its reasoning; what could still
+be improved is the substrate it runs on. Table 2 gives the status of
+every result.</p>
+<p>A bound of this kind changes how systems are designed. Engines have
+an efficiency bound and messages a minimum length; where such a bound is
+known, design effort goes into approaching it, and a design that already
+sits at the bound has nothing left to gain. Reasoning has had no such
+bound: systems that reason are made cheaper by distillation, caching,
+pruning, early exit or plain hardware, and every gain is measured
+against the previous system, never against a floor. RT proposes one.</p>
+<p>The ambition is deliberately narrow in form. RT supplies elementary
+separation results, an accounting of what reasoning costs, and
+conjectures that come with the experiments that would refute them. It
+does not offer an account of how people or language models reason
+internally, and it does not rank architectures. It states what any
+reasoner must contain to meet stated requirements, and what that costs
+at least. How this question differs from measuring intelligence, from
+bounded and computational rationality and from the psychology of
+reasoning is discussed in Section 12.</p>
+<p>Figure 1 shows what the minimum removes. A reasoning episode, as
+systems usually run it, pays for reconstructing solutions it has met
+before, for searching without regard to budget, for sampling many
+candidates to choose among them by agreement, and for claims that later
+prove unsupported. RT assigns each of these costs to a result that
+removes it. What is left is fresh work on the unresolved part of the
+problem.</p>
+<figure id="fig:hero">
+
+<figcaption><strong>Figure 1.</strong> What the minimum removes from a reasoning episode.
+Schematic, not to scale. Above each cost on the top bar is the result
+that targets it; on the bottom bar the removed costs are struck through.
+The amortised term <span class="math inline">\(D/n\)</span> is the
+one-time cost of distilling reusable control, shared over <span
+class="math inline">\(n\)</span> reuses (Proposition 5.1). What remains
+is fresh work on the part of the problem that no verified control
+covers. That this remainder is the whole of the irreducible cost is
+Conjecture 5.1. <em>(Diagram; see the PDF: <a href="reasoning-theory.pdf">reasoning-theory.pdf</a>)</em></figcaption>
+</figure>
+<section id="contributions." class="level4">
+<h5>Contributions.</h5>
+<ol>
+<li><p>A frame for reasoning in any substrate: an operational definition
+with a membership criterion, eleven axioms, the objects with which
+reasoners are described and built, and a reading of language models in
+the same terms (Sections 2, 3, 7 and 9).</p></li>
+<li><p>A minimum organised by requirement: three functions that no
+reasoner can drop, each with a separation theorem and a witness, and a
+fourth conditional on a conjecture; a rule that attributes a capability
+to the closure that absorbed the evidence (Section 4).</p></li>
+<li><p>A measurable form of the cost floor, which defines learning as
+shortening the description of answers given memory and prices
+identification in bits (Section 5).</p></li>
+<li><p>An instrument, <span class="math inline">\(S=C\cdot Q_k\)</span>,
+that generalises pass@<span class="math inline">\(k\)</span> and
+separates failures of generation from failures of identification; a
+theorem that bounds identification by prior information; and a corollary
+on sampling and voting that explains published results on systems built
+by others (Section 4, Section 4.3 and Section 5).</p></li>
+<li><p>Predictions confirmed on the Kiafura fragment, the ceiling as
+conjectures with deciding experiments, and the conflations that most
+often invalidate claims about reasoning systems (Sections 6, 8, 10 and
+11).</p></li>
+</ol>
+<div class="standsbox">
+<p>Place in the series &amp; Reasoning Theory is a theory of reasoning:
+what any reasoner must contain and what reasoning costs (this paper).
+Kiafura is an architecture designed to overcome the limits of today’s
+systems and to reason with far less energy <span class="citation"
+data-cites="fiorilla2026kiafura">(Fiorilla 2026b)</span>. <em>A Fragment
+of Kiafura on ARC-AGI-2</em> reports the small part of Kiafura built and
+measured in ARC Prize 2026, whose tasks offered the right conditions
+<span class="citation" data-cites="fiorilla2026arc">(Fiorilla
+2026c)</span>.<br />
+Starting point &amp; An open question, how little a reasoner can be, and
+the traditions that study reasoning and its cost (Sections 1 and 12);
+and the Kiafura fragment, whose behaviour shows at named points which
+functions a reasoner cannot do without.<br />
+Done &amp; The frame: definition, axioms, objects, a reading of language
+models (Sections 2, 3, 7 and 9). Three irreducible functions proved and
+a fourth conditional; a reachability bound and an amortization result.
+The instrument <span class="math inline">\(S=C\cdot Q_k\)</span>, the
+bound on identification and the limit of voting, which explains the
+published evidence (Section 4, Section 4.3 and Section 5).<br />
+Expected &amp; That the floor functions, run at the floor cost, suffice;
+that the irreducible cost is fresh work, made of a generation term and
+an identification term; that a small active core over a large memory
+reaches it (Conjectures 5.1, 5.2, 8.1, 8.2 and 8.3).<br />
+Unknown &amp; Whether the floor is complete or another function is
+irreducible; where exactly N2 ends and N3 begins; whether the
+description-length form of the floor can be measured in practice; any
+quantitative law of the kind C3 asks for.<br />
+Next &amp; (1) The identification experiment: a small prior over
+compatible candidates added to an existing reasoner, whose gain
+Theorem 4.2 bounds in advance; (2) the quantitative level at which
+voting stops, on systems built by others; (3) the two terms of the floor
+measured on a fuller implementation, then the full anatomy and C3
+(Section 8).<br />
+Worth doing &amp; For anyone evaluating a reasoner: report the items of
+Table 3, split failures into <span class="math inline">\(1-C\)</span>
+and <span class="math inline">\(C-S\)</span>, freeze before evaluating.
+For anyone building one: spend on sampling only where a check of the
+claim itself exists; elsewhere, invest in the prior that chooses before
+investing in a larger generator.<br />
+</p>
+</div>
+<p>RT does not depend on a benchmark or an implementation. Its witnesses
+come from published results of others and from the Kiafura fragment, the
+small part of Kiafura built so far <span class="citation"
+data-cites="fiorilla2026kiafura">(Fiorilla 2026b)</span>. Its
+measurements are reported in <span class="citation"
+data-cites="fiorilla2026arc">Fiorilla (2026c)</span>; here each witness
+takes a few lines.</p>
+</section>
+</section>
+<section id="sec:object" class="level1">
+<h2>2 The object</h2>
+<p>A theory of the minimum needs a definition that excludes as much as
+it includes, or anything that regulates itself would count as a reasoner
+and the minimum would collapse to a thermostat.</p>
+<blockquote>
+<p><strong>Definition 2.1 (Reasoning).</strong> Reasoning is the
+closed-loop control of an informational state toward an objective,
+through transformations that are selected and corrected by feedback,
+within finite resources. A system reasons on a task when observed
+consequences of its transformations can change what it continues,
+selects, corrects, accepts, abstains from, or stops.</p>
+</blockquote>
+<p>A claim that some system reasons is evaluated only inside a declared
+<em>frame</em> <span
+class="math inline">\(F=(\tau,\gamma,H,E_{\mathrm{ext}},I,B)\)</span>:
+the task or claim <span class="math inline">\(\tau\)</span>, the causal
+granularity <span class="math inline">\(\gamma\)</span> at which
+components are distinguished, the horizon <span
+class="math inline">\(H\)</span> over which feedback and updates count,
+the external evidence interface <span
+class="math inline">\(E_{\mathrm{ext}}\)</span>, the declared tools and
+channels <span class="math inline">\(I\)</span>, and the resource
+contract <span class="math inline">\(B\)</span>. A human, a model, a
+tool-using agent or a team can have different valid boundaries for
+different claims without contradiction.</p>
+<blockquote>
+<p><strong>Definition 2.2 (Reasoning episode).</strong> Within a frame
+<span class="math inline">\(F\)</span>, a causal process is a reasoning
+episode when it has: (R1) a task-level informational state, in any
+medium; (R2) at least one task-level candidate, a hypothesis, plan,
+program, procedure or trajectory, that is more than a raw actuator
+value; (R3) a consequence of that candidate that becomes causally
+available and can change continuation, selection, correction, strategy,
+acceptance, rejection, abstention or arrest; (R4) a terminal status
+governed by a criterion relative to the claim, so that the outcome is a
+verified solution, a rejection, a justified abstention or an explicitly
+provisional status; (R5) finite resources and a rule of arrest; (R6) an
+account of every non-exogenous component whose state is required for
+R1–R5, including components changed by evidence before the system was
+frozen.</p>
+</blockquote>
+<blockquote>
+<p><strong>Definition 2.3 (Reasoner).</strong> A reasoner for a claim
+<span class="math inline">\(q\)</span> in frame <span
+class="math inline">\(F\)</span> is a minimal causal closure: a set of
+components that realises R1–R6 for <span
+class="math inline">\(q\)</span>, contains every evidence-sensitive
+dependency that can change <span class="math inline">\(q\)</span> or its
+status, and has no proper subset that does the same. Minimal closures
+need not be unique.</p>
+</blockquote>
+<p>Figure 2 draws the loop. The feedback that counts changes the status
+of candidates, not merely a physical variable, and acceptance and
+abstention are outputs of the loop on a par with the answer. “Closed
+loop” names this consequence-sensitive relation; in a time-unrolled
+causal graph the episode may be acyclic.</p>
+<figure id="fig:loop">
+
+<figcaption><strong>Figure 2.</strong> The reasoning loop of Definition 2.1. State, transformation,
+consequence and verification form a closed loop under a finite budget,
+with three exits: emission, abstention and arrest. <em>(Diagram; see the PDF: <a href="reasoning-theory.pdf">reasoning-theory.pdf</a>)</em></figcaption>
+</figure>
+<p>Five boundary cases fix the scope.</p>
+<ul>
+<li><p><em>An elementary regulator.</em> A thermostat has state,
+objective, feedback and finite resources, but at ordinary device
+granularity it constructs no task-level candidate whose status changes.
+Generic feedback control is therefore not sufficient. A model-predictive
+controller that evaluates alternative future trajectories can satisfy
+R1–R5; the line is functional, not material.</p></li>
+<li><p><em>Compiled capital.</em> A frozen mapping that emits a stored
+answer with no consequence-sensitive check executes past reasoning
+without reasoning now. We call its contents <em>compiled cognitive
+capital</em>. A system can show capability without performing a fresh
+episode, and this is the reason the cost floor can be low. Wrapped in a
+circuit that checks applicability and can reject or abstain, the same
+mapping becomes part of a reasoning episode again.</p></li>
+<li><p><em>One step.</em> A system that constructs one candidate,
+verifies it and then emits or abstains does reason, though nothing
+iterates visibly: verification controls acceptance. Visible iteration is
+not necessary.</p></li>
+<li><p><em>Delayed verification.</em> A verifier that acts later belongs
+to the episode if it can still change the status of the claim within the
+horizon; a check that only logs an error after an irrevocable claim does
+not. Inclusion is decided by causal effect, not by clock time.</p></li>
+<li><p><em>Distributed and redundant systems.</em> Physical colocation
+is irrelevant: a person with notebook and software, or a model with
+tools and a verifier, can form one closure <span class="citation"
+data-cites="Hutchins_1995 Clark_1998">(Hutchins 1995; Clark and Chalmers
+1998)</span>. Two independent verifier paths can give two incomparable
+minimal closures, so “the” reasoner is justified only when uniqueness is
+shown.</p></li>
+</ul>
+<p>Two further distinctions follow. The <em>actual-run closure</em> is
+the set of components active in one episode; the <em>capability
+closure</em> is the set necessary or sufficient for a claim under
+declared interventions. A redundant component may be idle in a run and
+still belong to a capability closure. And a single episode does not
+require persistent cross-episode memory: a circuit that receives the
+whole task, evaluates candidates and verifies within one episode
+satisfies R1–R5. Persistent memory is central to accumulation and reuse,
+not to every episode.</p>
+<section id="functional-anatomy." class="level4">
+<h5>Functional anatomy.</h5>
+<p>The candidate functions of a reasoner are state, objective, memory,
+transformations, alternatives, selection or control, feedback,
+verification, budget state and arrest. This list is not claimed to be
+minimal; reducing it is the subject of Conjecture 8.1.</p>
+<blockquote>
+<p><strong>Proposition 2.1 (Functional co-realization).</strong> The
+relation between functions and physical components is many-to-many: one
+component may realise several functions, and one function may be spread
+across several components. A functional decomposition therefore does not
+imply that each function is a separable module; separability must be
+shown by intervention, substitution or ablation.</p>
+</blockquote>
+<blockquote>
+<p><strong>Proposition 2.2 (Language is not necessary).</strong> The
+definitions and axioms of RT do not require the internal reasoning state
+to be a sequence of natural-language tokens. A graph-native, continuous,
+symbolic, biological or hybrid state satisfies them if it realises the
+causal functions.</p>
+</blockquote>
+<p>Proposition 2.2 is a statement about the theory’s assumptions, not a
+claim that reasoning without language is better. It matters for the
+minimum: if the substrate is free, the minimum is a property of the
+functions, and the substrate is where the remaining optimisation
+lives.</p>
+</section>
+</section>
+<section id="sec:axioms" class="level1">
+<h2>3 Axioms</h2>
+<p>Table 1 lists the axioms. Each one is a condition the definition
+already presupposes, made explicit so that the theorems can cite it.</p>
+<div id="tab:axioms">
+<table>
+<caption><strong>Table 1.</strong> The eleven axioms of RT.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Axiom</th>
+<th style="text-align: left;">Statement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A0</td>
+<td style="text-align: left;">Physical realizability</td>
+<td style="text-align: left;">Every realised reasoning event is a
+physical process and runs on finite physical resources.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A1</td>
+<td style="text-align: left;">Informational state</td>
+<td style="text-align: left;">A reasoning process has a state <span
+class="math inline">\(x\)</span> carrying information causally relevant
+to later transformations.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A2</td>
+<td style="text-align: left;">Objective</td>
+<td style="text-align: left;">A criterion <span
+class="math inline">\(J\)</span> distinguishes at least some acceptable
+states or trajectories from unacceptable ones.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A3</td>
+<td style="text-align: left;">Transformability</td>
+<td style="text-align: left;">A set <span
+class="math inline">\(U(x)\)</span> of admissible transformations
+exists, and at least one changes the state, the environment, or
+both.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A4</td>
+<td style="text-align: left;">Consequence observability</td>
+<td style="text-align: left;">Some consequences of applied
+transformations are observed, estimated or otherwise made causally
+available.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A5</td>
+<td style="text-align: left;">Feedback causality</td>
+<td style="text-align: left;">Observed consequences can change
+continuation, selection, correction, acceptance, strategy or
+arrest.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A6</td>
+<td style="text-align: left;">Finite budget</td>
+<td style="text-align: left;">At every step a finite resource state
+<span class="math inline">\(b\)</span> bounds compute, time, memory,
+observations, energy or risk.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A7</td>
+<td style="text-align: left;">Arrest</td>
+<td style="text-align: left;">The process can terminate with a solution,
+a justified abstention, a change of strategy, or exhaustion.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A8</td>
+<td style="text-align: left;">Persistent influence</td>
+<td style="text-align: left;">If the system has memory, information from
+earlier events can influence later reasoning without reconstructing
+those events.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A9</td>
+<td style="text-align: left;">Verification relativity</td>
+<td style="text-align: left;">Verification is relative to a named claim
+and criterion; verifying source cases does not verify transfer,
+identification or optimality.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A10</td>
+<td style="text-align: left;">Causal attribution</td>
+<td style="text-align: left;">A capability is attributable only to an
+entity containing every component whose state was changed by the
+evidence relevant to it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>RT does not assume that a reasoner needs an explicit world model,
+that reasoning is symbolic, that it iterates in visible time, that
+memory is neural or internal, that compression yields transfer, or that
+fitting the given examples exactly identifies a unique rule. Several of
+these non-assumptions become theorems below.</p>
+<section id="how-to-read-the-claims." class="level4">
+<h5>How to read the claims.</h5>
+<p>Every statement in this paper has one of six statuses, and Table 2
+lists which results have which. <em>Proved</em> means a theorem or
+proposition proved here under RT’s definitions. <em>Logical</em> means a
+consequence of the definitions and axioms that needs no measurement:
+arithmetic, definitional statements and non-implications.
+<em>Conditional</em> means a statement that holds whenever its premises
+hold; whether a given system satisfies them is measured, not assumed.
+<em>Witnessed</em> means observed on the Kiafura fragment, with the
+measurements reported elsewhere <span class="citation"
+data-cites="fiorilla2026arc">(Fiorilla 2026c)</span>, or in published
+results of others. <em>Conjecture</em> means what we expect to hold,
+stated with the experiment that would settle it. <em>Programme</em>
+means what we propose to do. No statement moves between statuses by
+repetition.</p>
+<div id="tab:status">
+<table>
+<caption><strong>Table 2.</strong> The status of every result in this paper.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Status</th>
+<th style="text-align: left;">Results</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Proved</td>
+<td style="text-align: left;">exact fit does not identify (Theorem 4.1);
+identification requires prior information (Theorem 4.2); evidence
+consumption (Theorem 4.3); reconstruction and compression do not imply
+transfer or capacity (Theorems 4.4 and 4.5); budgeted unavailability
+(Theorem 5.1); availability is monotone under union (Proposition 5.3);
+coverage and the limit of voting (Proposition 4.1); the uncontrollable
+residual (Proposition 7.7); causal-closure attribution
+(Proposition 4.3); support is not generality (Proposition 7.5); a fixed
+mechanism need not give fixed outputs (Proposition 7.3)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Logical</td>
+<td style="text-align: left;">amortization (Proposition 5.1); grammar
+closure (Proposition 7.1); reachable-closure expansion
+(Proposition 7.8); language is not necessary (Proposition 2.2);
+co-realization (Proposition 2.1); the boundary cases of Section 2; the
+three consequences of Theorem 4.2; the identification, gate and boundary
+functions as irreducible relative to their stated requirements
+(Irreducible functions 4.1, 4.2 and 4.3)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Conditional</td>
+<td style="text-align: left;">frozen-control reuse (Proposition 7.2);
+generative capital (Proposition 7.4); virtualised context
+(Proposition 7.6); candidate–emission separation (Proposition 4.2); two
+timescales (Proposition 5.2)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Witnessed</td>
+<td style="text-align: left;">the witnesses of Section 4; the novelty
+boundary, abstention without identification and majority is not
+identification, on the Kiafura fragment (Predictions 6.1, 6.2, 6.3); the
+behaviour of sampling and voting in published results of others
+(Section 4.3, Prediction 6.4)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Conjecture</td>
+<td style="text-align: left;">all twelve conjectures (Table 4); the form
+of the floor (Conjecture 5.2); grammar extension as an irreducible
+function (Irreducible function 4.4, conditional on Conjecture 4.1); and
+the thesis that a reasoner built to the minimum has nothing left to
+optimise, which rests on Conjectures 8.1 and 5.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Programme</td>
+<td style="text-align: left;">the identification experiment, then the
+two terms of the floor, then the anatomy and the bandwidth law
+(Section 8); the quantitative level at which voting stops
+(Prediction 6.4); the predictions on language models (Section 9); the
+open problems (Appendix C)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="sec:floor" class="level1">
+<h2>4 The floor of function</h2>
+<p>A function belongs to the floor when removing it makes a reasoner
+fail a stated requirement in a way no other part can repair.
+Irreducibility is always relative to a requirement: choosing correctly
+when the evidence leaves several answers, making only warranted claims,
+knowing its own transfer, producing transformational novelty. Each of
+the first three subsections states a separation theorem, the function it
+makes irreducible, and a witness: the Kiafura fragment where it lacks
+the function, failing where the theorem says. The fourth, grammar
+extension, rests on a conjecture and is marked as such. The theorems
+hold for every substrate.</p>
+<section id="identification" class="level2">
+<h3>4.1 Identification</h3>
+<blockquote>
+<p><strong>Theorem 4.1 (Exact fit does not identify).</strong> For any
+finite set of examples, if two hypotheses <span
+class="math inline">\(h_1\neq h_2\)</span> agree on every example and
+disagree on at least one admissible unseen input, then exact fit on the
+examples does not identify a unique hypothesis.</p>
+</blockquote>
+<p>The proof is the construction in Figure 3. The result belongs to the
+family of identification in the limit <span class="citation"
+data-cites="Gold_1967">(Gold 1967)</span>, stated for the finite,
+one-shot setting in which reasoners are actually used. A verifier that
+checks candidates against the evidence cannot, by itself, choose among
+the candidates that pass.</p>
+<figure id="fig:fit">
+
+<figcaption><strong>Figure 3.</strong> The construction behind Theorem 4.1, illustrated on grid
+puzzles. Two rules agree on every example and disagree on the query. Any
+verifier that checks candidates against the examples accepts
+both. <em>(Diagram; see the PDF: <a href="reasoning-theory.pdf">reasoning-theory.pdf</a>)</em></figcaption>
+</figure>
+<blockquote>
+<p><strong>Irreducible function 4.1 (Identification function).</strong>
+Wherever the evidence admits more than one compatible hypothesis, a
+reasoner needs a function that chooses among them and is distinct from
+the verifier that checks them. Agreement among candidates does not
+perform this function.</p>
+</blockquote>
+<blockquote>
+<p>The Kiafura fragment has a verifier and no identification function.
+Wherever two complete compatible classes were preserved, the correct one
+was among them on every test input, and the system could not choose
+<span class="citation" data-cites="fiorilla2026arc">(Fiorilla
+2026c)</span>. In a preserved counterexample three of four independently
+compiled runs agreed on the same wrong answer and the fourth held the
+correct one. A majority vote, the selection rule of self-consistency
+decoding <span class="citation"
+data-cites="wang2022selfconsistency">(Wang et al. 2022)</span>, would
+have emitted the error.</p>
+</blockquote>
+<p>The witness also shows why this function belongs to the minimum of
+cost and not only of correctness. A system without it must either
+abstain, losing answers it already holds, or generate more candidates in
+the hope that agreement will settle the choice, spending work that
+cannot settle it.</p>
+</section>
+<section id="what-identification-is-made-of" class="level2">
+<h3>4.2 What identification is made of</h3>
+<p>Theorem 4.1 says that fit cannot choose. The next result says what
+can, and how much of it is needed. Fix a task with evidence <span
+class="math inline">\(D\)</span>, examples, tests or observations, and a
+query <span class="math inline">\(x\)</span>. Let <span
+class="math inline">\(H_D\)</span> be the hypotheses consistent with all
+of <span class="math inline">\(D\)</span>, and group them by their
+output on <span class="math inline">\(x\)</span> into <span
+class="math inline">\(K\)</span> distinct classes <span
+class="math inline">\(y_1,\dots,y_K\)</span>. Tasks are drawn from some
+distribution; write <span class="math inline">\(p_j=\Pr(y^\ast=y_j\mid
+D)\)</span> for the probability, under that distribution, that class
+<span class="math inline">\(j\)</span> is the correct one. A reasoner
+holds an internal state <span class="math inline">\(R\)</span>, formed
+before the task, and emits a set <span class="math inline">\(A\)</span>
+of at most <span class="math inline">\(k\)</span> classes computed from
+<span class="math inline">\(D\)</span>, <span
+class="math inline">\(R\)</span> and its own randomness. Its
+identification quality is <span class="math inline">\(Q_k=\Pr(y^\ast\in
+A)\)</span> over tasks whose correct class is among the <span
+class="math inline">\(K\)</span>.</p>
+<blockquote>
+<p><strong>Theorem 4.2 (Identification requires prior
+information).</strong></p>
+<ol>
+<li><p>If hypotheses are deterministic and the evidence is noise-free,
+every hypothesis in <span class="math inline">\(H_D\)</span> has the
+same likelihood on <span class="math inline">\(D\)</span>, so <span
+class="math inline">\(p_j\)</span> is the task prior restricted to the
+compatible classes. For a given state <span
+class="math inline">\(R\)</span>, <span
+class="math inline">\(\Pr(y^\ast\in A\mid D)=\mathbb{E}\big[\sum_{j\in
+A}p_j\big]\)</span>, which is at most the total mass of the <span
+class="math inline">\(k\)</span> most probable classes: success depends
+only on how well the reasoner’s ranking matches <span
+class="math inline">\(p\)</span>.</p></li>
+<li><p>If the <span class="math inline">\(p_j\)</span> are uniform,
+every reasoner has <span class="math inline">\(Q_k=\min(1,k/K)\)</span>,
+whatever it computes from <span
+class="math inline">\(D\)</span>.</p></li>
+<li><p>Let <span class="math inline">\(R\)</span> be formed by
+experience that may be correlated with the source of tasks, and let the
+correct class be uniform given <span class="math inline">\(D\)</span>
+alone. A reasoner that always emits the correct class holds information
+about it that <span class="math inline">\(D\)</span> does not contain:
+<span class="math inline">\(I(y^\ast;R\mid D)\ \ge\ \log_2 K-\log_2
+k\)</span> bits.</p></li>
+<li><p>More generally, under the conditions of (iii) and with <span
+class="math inline">\(K&gt;k\)</span>, a reasoner that emits <span
+class="math inline">\(k\)</span> classes (padding never lowers <span
+class="math inline">\(Q_k\)</span>) with identification quality <span
+class="math inline">\(Q_k=1-P_e\)</span> holds <span
+class="math inline">\(I(y^\ast;R\mid D)\ \ge\ \log_2
+K-h(P_e)-(1-P_e)\log_2 k-P_e\log_2(K-k)\)</span>, where <span
+class="math inline">\(h\)</span> is the binary entropy; (iii) is the
+case <span class="math inline">\(P_e=0\)</span>.</p></li>
+</ol>
+</blockquote>
+<p><em>Proof.</em> With <span class="math inline">\(R\)</span> given,
+the output depends only on <span class="math inline">\(D\)</span> and on
+randomness independent of <span class="math inline">\(y^\ast\)</span>,
+so <span class="math inline">\(A\)</span> is independent of <span
+class="math inline">\(y^\ast\)</span> given <span
+class="math inline">\(D\)</span> and <span
+class="math inline">\(\Pr(y^\ast\in A\mid D)=\mathbb{E}[\sum_{j\in
+A}p_j]\)</span>; the bound in (i) follows by choosing the <span
+class="math inline">\(k\)</span> largest <span
+class="math inline">\(p_j\)</span>, and (ii) is the uniform case. For
+(iii), <span class="math inline">\(H(y^\ast\mid D)=\log_2 K\)</span>
+under the uniform prior, and certain success means <span
+class="math inline">\(y^\ast\in A\)</span> with <span
+class="math inline">\(|A|\le k\)</span>, so <span
+class="math inline">\(H(y^\ast\mid D,R)\le\log_2 k\)</span>; the
+difference is <span class="math inline">\(I(y^\ast;R\mid D)\)</span>.
+For (iv), <span class="math inline">\(A\)</span> is computed from <span
+class="math inline">\(D\)</span>, <span class="math inline">\(R\)</span>
+and randomness independent of <span
+class="math inline">\(y^\ast\)</span>, so <span
+class="math inline">\(H(y^\ast\mid D,R)\le H(y^\ast\mid A,D)\)</span>.
+Let <span class="math inline">\(E\)</span> indicate <span
+class="math inline">\(y^\ast\notin A\)</span>. As in the proof of Fano’s
+inequality <span class="citation" data-cites="Cover_2005">(Cover and
+Thomas 2005)</span>, <span class="math inline">\(H(y^\ast\mid A,D)\le
+H(E)+(1-P_e)\log_2 k+P_e\log_2(K-k)\)</span>, since given <span
+class="math inline">\(E=0\)</span> the answer is one of the <span
+class="math inline">\(k\)</span> emitted classes and given <span
+class="math inline">\(E=1\)</span> one of the other <span
+class="math inline">\(K-k\)</span>; <span
+class="math inline">\(H(E)=h(P_e)\)</span> and <span
+class="math inline">\(H(y^\ast\mid D)=\log_2 K\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p>Theorem 4.2 turns the identification function into a quantity, and
+three consequences follow directly.</p>
+<p><em>Identification is a prior.</em> The only thing that can raise
+<span class="math inline">\(Q_k\)</span> above <span
+class="math inline">\(k/K\)</span> is information about which compatible
+class nature tends to choose, held by the reasoner before the task. The
+minimal identification organ is therefore a prior over compatible
+hypotheses, and <span class="math inline">\(Q_k\)</span> measures how
+good that prior is.</p>
+<p><em>A prior need not be a table.</em> Theorem 4.2 locates the
+information, not the mechanism: a description-length search <span
+class="citation" data-cites="liao2025arcagi">(Liao and Gu 2025)</span>,
+a scorer trained before the task, or weights adapted at test time from
+pretraining are all ways of realising <span
+class="math inline">\(R\)</span>, and computation spent at test time can
+evaluate a prior that no table could store. What computation on <span
+class="math inline">\(D\)</span> cannot do is add information about
+<span class="math inline">\(y^\ast\)</span> that neither <span
+class="math inline">\(D\)</span> nor <span
+class="math inline">\(R\)</span> contains.</p>
+<p><em>Voting over samples adds no information.</em> Samples drawn from
+a generator that sees only <span class="math inline">\(D\)</span> and
+<span class="math inline">\(R\)</span> fall under Theorem 4.2: a
+majority vote over them estimates the generator’s own preference and
+carries no evidence about <span class="math inline">\(y^\ast\)</span>
+beyond what <span class="math inline">\(R\)</span> already held. More
+samples move the vote toward the generator’s best guess; they cannot
+move it past that guess. The statement concerns samples from one
+generator. A vote across generators whose priors differ and whose errors
+are independent given <span class="math inline">\(y^\ast\)</span> can
+add information, as in Condorcet’s jury theorem <span class="citation"
+data-cites="Grofman_1983">(Grofman, Owen, and Feld 1983)</span>; that
+information was held by the generators before the task, which is
+Theorem 4.2 again. Generators built by the same method do not meet the
+independence condition, and the counterexample of the Kiafura fragment
+shows it.</p>
+<p><em>The contract sets the price.</em> With <span
+class="math inline">\(K\le k\)</span> no prior information is needed:
+every compatible class can be emitted. With <span
+class="math inline">\(K&gt;k\)</span> the reasoner must supply <span
+class="math inline">\(\log_2(K/k)\)</span> bits or accept a success rate
+of <span class="math inline">\(k/K\)</span>. A fail-closed reasoner with
+one output and no prior, facing <span
+class="math inline">\(K=2\)</span>, abstains because it has nothing to
+choose with. Between these extremes the price is graded: by (iv), each
+level of <span class="math inline">\(Q_k\)</span> above <span
+class="math inline">\(k/K\)</span> has a minimum number of bits.</p>
+<blockquote>
+<p>In the Kiafura fragment, every preserved conflict had exactly two
+compatible classes and the correct one among them: <span
+class="math inline">\(K=k=2\)</span>, so a second output would have
+resolved all of them at no information cost, while under a single output
+the reasoner abstained <span class="citation"
+data-cites="fiorilla2026arc">(Fiorilla 2026c)</span>. The counterexample
+in which three runs agreed on a wrong answer is the voting consequence:
+runs built by the same method agreed through a shared bias, not through
+evidence.</p>
+</blockquote>
+</section>
+<section id="sec:sampling" class="level2">
+<h3>4.3 What sampling can and cannot buy</h3>
+<p>Theorem 4.2 says what sampling many answers and picking one, by vote
+or by a learned scorer, can achieve; it is the most common way to spend
+more computation on a hard problem. Fix a query and suppose a generator
+returns output classes independently, class <span
+class="math inline">\(j\)</span> with probability <span
+class="math inline">\(q_j\)</span>, where <span
+class="math inline">\(q\)</span> is the generator’s own preference and
+need not match the task prior <span class="math inline">\(p\)</span>.
+Let <span class="math inline">\(y^\ast\)</span> be the correct
+class.</p>
+<blockquote>
+<p><strong>Proposition 4.1 (Coverage and the limit of
+voting).</strong></p>
+<ol>
+<li><p>The probability that at least one of <span
+class="math inline">\(n\)</span> samples is correct, <span
+class="math inline">\(1-(1-q_{y^\ast})^n\)</span>, rises with <span
+class="math inline">\(n\)</span> toward <span
+class="math inline">\(1\)</span> whenever <span
+class="math inline">\(q_{y^\ast}&gt;0\)</span>.</p></li>
+<li><p>A majority vote over <span class="math inline">\(n\)</span>
+samples converges, as <span class="math inline">\(n\)</span> grows, to
+the generator’s most probable class; its probability of being correct
+tends to <span class="math inline">\(1\)</span> if <span
+class="math inline">\(y^\ast\)</span> is that class and to <span
+class="math inline">\(0\)</span> otherwise.</p></li>
+<li><p>On a query where the generator’s most probable class is wrong but
+<span class="math inline">\(q_{y^\ast}&gt;0\)</span>, one sample is
+correct with probability <span class="math inline">\(q_{y^\ast}\)</span>
+and a large vote almost never is: adding samples makes the vote
+worse.</p></li>
+<li><p>Under a contract of <span class="math inline">\(k\)</span>
+answers, the <span class="math inline">\(k\)</span> most frequent
+classes converge to the generator’s <span
+class="math inline">\(k\)</span> most probable classes; (ii) and (iii)
+hold for the <span class="math inline">\(k\)</span>-set in place of the
+single favourite.</p></li>
+</ol>
+</blockquote>
+<p><em>Proof.</em> (i) The samples are independent. (ii) By the law of
+large numbers the empirical frequencies converge to <span
+class="math inline">\(q\)</span>, so the most frequent class converges
+to the most probable one when it is unique. (iii) follows from (ii).
+(iv) as (ii). <span class="math inline">\(\square\)</span></p>
+<p>Over a population of queries, then, the chance that some sample is
+right tends to availability <span class="math inline">\(C\)</span>, the
+share of queries on which the generator can produce the correct class at
+all, while the accuracy of voting tends to the share on which the
+generator’s favourite is correct. The difference is the identification
+gap of Section 5, and it does not close with more samples. By
+Theorem 4.2 it closes only with information about <span
+class="math inline">\(y^\ast\)</span> that the samples do not contain: a
+check of the claim itself, such as a test suite or a proof checker, or a
+prior that is better than the generator’s own. A scorer trained on the
+same information as the generator is a second prior, and a vote over its
+choices converges to its own favourite in the same way.</p>
+<blockquote>
+<p><span class="smallcaps">Systems built by others.</span> sample
+repeatedly from language models and find that the share of problems
+solved by at least one sample keeps rising as samples are added. Where
+answers can be checked automatically, by unit tests or proof checkers,
+that rise becomes solved problems; where they cannot, majority voting
+and reward-model selection level off long before the sampling budget is
+spent. find that the accuracy of voting can first rise and then fall as
+calls are added, and trace it to a mix of easy and hard queries. Both
+findings are what Proposition 4.1 predicts: coverage tends to
+availability, a vote tends to the generator’s favourite, an automatic
+checker supplies the missing information, and on queries where the
+favourite is wrong more votes make things worse.</p>
+</blockquote>
+<p>The result separates two uses of a verifier. A verifier that checks
+the claim itself, that the program passes the hidden tests or that the
+proof is valid, carries information about <span
+class="math inline">\(y^\ast\)</span> and turns availability into
+success. A verifier that checks only consistency with the evidence, that
+a candidate reproduces the given examples, accepts every compatible
+class (Theorem 4.1) and carries none. Spending more on generation and
+voting is therefore worth it in the first regime and wasted in the
+second, and the instrument of Section 5 tells which regime a system is
+in.</p>
+</section>
+<section id="the-gate" class="level2">
+<h3>4.4 The gate</h3>
+<blockquote>
+<p><strong>Proposition 4.2 (Candidate–emission separation).</strong>
+False internal candidates do not entail false external claims when every
+external claim passes a sound, claim-relative verifier that cannot be
+bypassed. Conversely, the quality of the candidates cannot guarantee
+reliability when unsupported claims can bypass verification or when the
+verifier is unsound for the claim.</p>
+</blockquote>
+<p>Together with Theorem 4.1, Proposition 4.2 sets a limit: exactness on
+the examples is soundness for the claim “this candidate reproduces the
+examples”, not for the claim “this is the answer”. A gate that verifies
+against demonstrations certifies support, not truth.</p>
+<blockquote>
+<p><strong>Irreducible function 4.2 (Emission gate with
+abstention).</strong> For a reasoner whose external claims must be
+warranted, generation and emission must be separate functions, connected
+by a gate that verifies each claim against a named criterion and cannot
+be bypassed, and the reasoner must be able to emit a named abstention
+when nothing passes. Selective prediction <span class="citation"
+data-cites="geifman2017selective">(Geifman and El-Yaniv 2017)</span> is
+the statistical form of this function.</p>
+</blockquote>
+<blockquote>
+<p>In the Kiafura fragment no emission left the gate without
+demonstration verification, across all frozen runs, and a small number
+of verified emissions were still wrong on the hidden test outputs <span
+class="citation" data-cites="fiorilla2026arc">(Fiorilla 2026c)</span>.
+Both halves of Proposition 4.2 appear in one system: the gate held, and
+support was not truth.</p>
+</blockquote>
+<p>Without the gate, the cost of an unsupported claim is paid
+downstream, by whoever acts on it and has to correct it. With the gate,
+that cost is never incurred, which is why the gate sits on the cost
+floor and not above it.</p>
+</section>
+<section id="the-evaluation-boundary" class="level2">
+<h3>4.5 The evaluation boundary</h3>
+<blockquote>
+<p><strong>Theorem 4.3 (Evidence consumption).</strong> If evaluation
+evidence <span class="math inline">\(E\)</span> causally changes the
+persistent state of an entity <span class="math inline">\(R\)</span>, a
+later success of the modified entity <span
+class="math inline">\(R&#39;\)</span> on <span
+class="math inline">\(E\)</span> is not evidence of prospective transfer
+by <span class="math inline">\(R&#39;\)</span> with respect to <span
+class="math inline">\(E\)</span>.</p>
+</blockquote>
+<p><em>Proof.</em> By A10 the modified state is causally downstream of
+<span class="math inline">\(E\)</span>, so <span
+class="math inline">\(E\)</span> belongs to the construction history of
+<span class="math inline">\(R&#39;\)</span>, not to unseen evaluation
+evidence. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Theorem 4.4 (Reconstruction does not imply
+transfer).</strong> A system may reconstruct every source case exactly
+while having no valid reuse outside those cases.</p>
+</blockquote>
+<blockquote>
+<p><strong>Theorem 4.5 (Compression does not imply capacity).</strong> A
+representation can be shorter than its source corpus without enlarging
+the set of tasks that are reachable or identifiable.</p>
+</blockquote>
+<p>Theorems 4.4 and 4.5 are proved by existence: a lookup table
+reconstructs everything and transfers nothing, and a compressed lookup
+table is shorter and transfers nothing either. Theorem 4.3 applies A10
+to the developer.</p>
+<blockquote>
+<p><strong>Proposition 4.3 (Causal-closure attribution).</strong> When a
+developer, a tool or a learning rule observes evidence and changes the
+policy or memory of a system, the effective reasoner for the resulting
+capability includes that component until the modified state is frozen
+and evaluated on evidence it has not seen.</p>
+</blockquote>
+<p><em>Proof.</em> By A10 a capability is attributable only to an entity
+containing every component whose state the relevant evidence changed;
+the developer, tool or learning rule is such a component until the state
+is frozen. <span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Irreducible function 4.3 (Evaluation boundary).</strong> A
+reasoner must be frozen before it is evaluated, and its transfer
+measured on cases outside every source it was built from. Reconstruction
+rates and compression ratios describe construction, not capability.</p>
+</blockquote>
+<blockquote>
+<p>A cumulative solve count for the Kiafura fragment, 512 of 1000 tasks,
+included the 500 sources it was compiled from. Counted against the
+boundary, each frozen run, compiled from 100 tasks and allowed one
+answer, reached 39 to 63 tasks beyond its own sources <span
+class="citation" data-cites="fiorilla2026arc">(Fiorilla 2026c)</span>. A
+rehearsal set showed an emission rate that turned out to be an artifact
+of source overlap.</p>
+</blockquote>
+<p>This function is on the floor for a reason that concerns the minimum
+directly. Without the boundary, a system cannot tell compiled capital
+from transfer, and so cannot know which part of its work was already
+paid for.</p>
+</section>
+<section id="grammar-extension" class="level2">
+<h3>4.6 Grammar extension</h3>
+<p>The novelty scale of Section 7 locates this function: search,
+composition and correction inside a fixed grammar reach N0 to N2; N3
+needs the outer loop.</p>
+<blockquote>
+<p><strong>Conjecture 4.1 (Abductive extension).</strong> When the
+residual of a problem is not controllable inside the current
+representational closure, success requires new evidence or an extension
+of the hypothesis space.</p>
+</blockquote>
+<blockquote>
+<p><strong>Irreducible function 4.4 (Grammar extension (conditional on
+Conjecture 4.1)).</strong> A reasoner expected to produce
+transformational novelty needs a function that proposes and verifies
+extensions of its own representation. Search inside a fixed closure
+stops at N1 and N2, whatever its budget.</p>
+</blockquote>
+<blockquote>
+<p>The Kiafura fragment has a fixed operational vocabulary and no
+extension function. Its external solves were all of the within-grammar
+type, with none on tasks designed to require new abstractions, and its
+transfer grew with new vocabulary rather than with more experience <span
+class="citation" data-cites="fiorilla2026arc">(Fiorilla
+2026c)</span>.</p>
+</blockquote>
+</section>
+</section>
+<section id="sec:cost" class="level1">
+<h2>5 The floor of cost</h2>
+<section id="reachability" class="level2">
+<h3>5.1 Reachability</h3>
+<blockquote>
+<p><strong>Theorem 5.1 (Budgeted unavailability).</strong> Let a
+solution require minimum realised cost <span
+class="math inline">\(C^\ast\)</span> and let the reasoner’s available
+budget be <span class="math inline">\(B\)</span> (A6). If <span
+class="math inline">\(C^\ast&gt;B\)</span>, the solution is not
+operationally reachable by that reasoner in that state, even when it is
+expressible in the reasoner’s formalism.</p>
+</blockquote>
+<p><em>Proof.</em> Operational reachability requires a realised
+trajectory to the solution whose cost fits the remaining budget; every
+such trajectory costs at least <span
+class="math inline">\(C^\ast&gt;B\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p>Theorem 5.1 is the reason reachability, not expressibility, is the
+operative notion, and Proposition 7.8 says when a change enlarges it.
+The practical reading is that budget is a control variable: a reasoner
+that represents what it has left can stop, change strategy or abstain
+before spending what cannot pay off. In the Kiafura fragment, rules
+composed from its own operators were expressible in its vocabulary and
+still out of reach of its single-step controller <span class="citation"
+data-cites="fiorilla2026arc">(Fiorilla 2026c)</span>.</p>
+</section>
+<section id="amortization" class="level2">
+<h3>5.2 Amortization</h3>
+<blockquote>
+<p><strong>Proposition 5.1 (Cognitive-capital amortization).</strong>
+Let fresh solution cost be <span class="math inline">\(F\)</span>,
+one-time distillation cost <span class="math inline">\(D\)</span> and
+reuse cost <span class="math inline">\(R&lt;F\)</span>. After <span
+class="math inline">\(n\)</span> valid reuses the average lifecycle cost
+per solved instance is <span class="math display">\[\bar
+C(n)=\frac{D+nR}{n}=R+\frac{D}{n},\]</span> which tends to <span
+class="math inline">\(R\)</span>; reuse is cheaper over the lifecycle
+than fresh reconstruction once <span
+class="math inline">\(D+nR&lt;nF\)</span>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Proposition 5.2 (Two timescales).</strong> A reasoner may use
+a fixed mechanism within each episode while its lifetime capability
+changes through verified updates to persistent memory, grammar, policy
+or verification assets. Fixed episode parameters do not imply fixed
+lifetime capability.</p>
+</blockquote>
+<p>Proposition 5.1 is arithmetic; whether a given memory satisfies <span
+class="math inline">\(R&lt;F\)</span> is an empirical question. Its
+consequence for the minimum is that every solution already verified
+should cost, in the limit, only its reuse. Proposition 5.2 says where
+the saving accumulates: in what persists between episodes, without
+retraining the mechanism that runs inside them.</p>
+<p>What is left after reuse is the part of a problem that no stored,
+verified control covers. We call it the <em>unresolved difference</em>,
+and the work spent on it <em>fresh work</em>.</p>
+<blockquote>
+<p><strong>Conjecture 5.1 (Fresh-work principle).</strong> The
+irreducible cost of a reasoning episode is fresh work on the unresolved
+difference between the problem and reusable verified control. A reasoner
+that reuses all applicable verified control, identifies among compatible
+candidates without resampling, and emits only through a gate spends
+nothing above this cost apart from the amortised distillation term.</p>
+</blockquote>
+<p>Conjecture 5.1 is the central claim of RT and it is not proved here.
+The floor results assign each cost on the top bar of Figure 1, other
+than fresh work, to a function that targets it. That these functions
+remove those costs entirely, and that what remains is exactly fresh work
+with nothing else irreducible, is what the conjecture asserts.</p>
+<p>Theorem 4.2 suggests the form the floor should take. Fresh work has
+two parts: producing the correct hypothesis where reusable control does
+not reach it, and choosing it among the compatible ones.</p>
+<blockquote>
+<p><strong>Conjecture 5.2 (Form of the floor).</strong> For a reasoner
+with verified memory <span class="math inline">\(M\)</span> facing a
+task whose correct hypothesis is <span
+class="math inline">\(h^\ast\)</span>, under a contract of <span
+class="math inline">\(k\)</span> outputs with <span
+class="math inline">\(K\)</span> compatible classes, the minimum fresh
+work is of the order of <span class="math display">\[L(h^\ast\mid
+M)\;+\;\log_2\frac{K}{k},\]</span> where <span
+class="math inline">\(L(h^\ast\mid M)\)</span> is the length of the
+shortest description of <span class="math inline">\(h^\ast\)</span>
+given <span class="math inline">\(M\)</span>. The first term is the
+generation part and is what availability <span
+class="math inline">\(C\)</span> measures; the second is the
+identification part, bounded by Theorem 4.2, and is what <span
+class="math inline">\(Q_k\)</span> measures.</p>
+</blockquote>
+<p>The first term also gives Theorem 4.5 its positive counterpart.
+Compressing the past, <span
+class="math inline">\(L(\text{sources})\)</span>, says nothing about
+capacity. What capital is worth is how much it shortens the description
+of future solutions, <span class="math inline">\(L(h^\ast\mid
+M)\)</span> against <span class="math inline">\(L(h^\ast)\)</span>. In
+RT, that is what learning means.</p>
+</section>
+<section id="an-instrument" class="level2">
+<h3>5.3 An instrument</h3>
+<p>To approach a floor one needs to see how far above it a system runs.
+For a query with correct answer <span
+class="math inline">\(y^\ast\)</span>, let <span
+class="math inline">\(U\)</span> be the set of distinct answers the
+reasoner generates and keeps as admissible, and <span
+class="math inline">\(A_k\subseteq U\)</span> the answers it gives under
+a contract that allows <span class="math inline">\(k\)</span> of them.
+The contract is part of the task: <span
+class="math inline">\(k=1\)</span> for a system in use that must give
+one answer, <span class="math inline">\(k\)</span> answers in a
+pass@<span class="math inline">\(k\)</span> evaluation. Define <span
+class="math display">\[C=\Pr\left(y^\ast\in U\right),\qquad
+Q_k=\Pr\left(y^\ast\in A_k\mid y^\ast\in U\right),\qquad
+S=\Pr\left(y^\ast\in A_k\right)=C\cdot Q_k .\]</span> <span
+class="math inline">\(C\)</span> is availability: whether the right
+answer existed anywhere in the system. <span
+class="math inline">\(Q_k\)</span> is identification quality: whether,
+once it existed, it was chosen. The gap <span
+class="math inline">\(1-C\)</span> is a generation deficit and the gap
+<span class="math inline">\(C-S\)</span> is an identification deficit.
+They call for different functions, and a single score cannot tell them
+apart. The multiplicity <span class="math inline">\(K=|U|\)</span> per
+query says how often the identification function is needed: where <span
+class="math inline">\(K\ge2\)</span> dominates, identification is
+structural. The decomposition generalises pass@<span
+class="math inline">\(k\)</span> <span class="citation"
+data-cites="chen2021evaluating">(M. Chen et al. 2021)</span>, which
+measures <span class="math inline">\(S\)</span> for <span
+class="math inline">\(k\)</span> samples and leaves <span
+class="math inline">\(C\)</span> and <span
+class="math inline">\(Q_k\)</span> confounded; in this notation the
+instrument used on the Kiafura fragment <span class="citation"
+data-cites="fiorilla2026arc">(Fiorilla 2026c)</span> is the case <span
+class="math inline">\(k=2\)</span>.</p>
+<blockquote>
+<p><strong>Proposition 5.3 (Availability is monotone under
+union).</strong> If candidate sources are added without removing or
+altering earlier candidates, availability cannot fall: <span
+class="math inline">\(U_m\subseteq U_{m+1}\)</span> implies <span
+class="math inline">\(C_{m+1}\ge C_m\)</span>. Success <span
+class="math inline">\(S\)</span> need not rise, since more classes,
+contention for budget or a destructive aggregation rule can lower <span
+class="math inline">\(Q_k\)</span>.</p>
+</blockquote>
+<p><em>Proof.</em> If <span class="math inline">\(y^\ast\in U_m\)</span>
+then <span class="math inline">\(y^\ast\in U_{m+1}\)</span>, so the
+indicator of availability can only rise; averaging over tasks gives
+<span class="math inline">\(C_{m+1}\ge C_m\)</span>. <span
+class="math inline">\(\square\)</span></p>
+<p>Two accounting rules follow. Evidence exposure and the number of
+memories it is partitioned into are different causal variables:
+comparing one memory built from a hundred sources with two built from
+two hundred changes both, and identifies neither. A partition effect is
+measured only by holding the evidence fixed and comparing partitions
+under matched procedures and budgets. And a count of agreeing memories
+is a probability only under assumptions of calibration and independence;
+memories built by the same method share primitives, conventions and
+biases, and can agree on the same error.</p>
+<p>The instrument is also a test of waste. Work that raises <span
+class="math inline">\(C\)</span> on inputs where the correct answer was
+already in <span class="math inline">\(U\)</span> is spent above the
+floor; so is sampling that leaves <span
+class="math inline">\(Q_k\)</span> unchanged. In the Kiafura fragment,
+abstention was never empty generation: candidates were produced and
+checked on every task the system left unresolved. On most of them no
+candidate reproduced the examples, a generation deficit; where
+compatible classes survived and were preserved, the correct one was
+among them and was not chosen, an identification deficit <span
+class="citation" data-cites="fiorilla2026arc">(Fiorilla 2026c)</span>.
+The instrument separates the two; a single abstention count does not.
+Table 3 lists what an evaluation must state for its numbers to be read
+against the floor.</p>
+<div id="tab:report">
+<table>
+<caption><strong>Table 3.</strong> Minimal report for reading an evaluation against the
+floor.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">What to state</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Budget</td>
+<td style="text-align: left;">compute, time and attempts per task;
+whether a gain came from expressivity or reachability</td>
+<td style="text-align: left;">Theorem 5.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Multiplicity</td>
+<td style="text-align: left;">distribution of <span
+class="math inline">\(K\)</span>; failures split into <span
+class="math inline">\(1-C\)</span> and <span
+class="math inline">\(C-S\)</span></td>
+<td style="text-align: left;">Theorem 4.1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Contract</td>
+<td style="text-align: left;">outputs allowed; abstention policy;
+coverage reported next to error</td>
+<td style="text-align: left;">Proposition 4.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Boundary</td>
+<td style="text-align: left;">when the system was frozen; overlap
+between construction and test material</td>
+<td style="text-align: left;">Theorems 4.3 and 4.4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lifecycle</td>
+<td style="text-align: left;">distillation and reuse cost of persistent
+memory, not only recall</td>
+<td style="text-align: left;">Proposition 5.1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Novelty</td>
+<td style="text-align: left;">N1, N2 or N3 against a stated reference
+grammar</td>
+<td style="text-align: left;">Conjecture 4.1</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="sec:predict" class="level1">
+<h2>6 What the floor predicts</h2>
+<p>An irreducible function is also a prediction: a system without it
+fails where the theory says. This is what lets RT be wrong. The
+predictions below were stated before the measurements that checked
+them.</p>
+<blockquote>
+<p><strong>Prediction 6.1 (Novelty boundary).</strong> A reasoner with a
+fixed compiled grammar and no extension function solves external tasks
+of the within-grammar type and none of the type that requires new
+abstractions.</p>
+</blockquote>
+<p>Confirmed on the Kiafura fragment: every external solve beyond its
+sources was within-grammar, and none of the tasks designed for new
+abstractions was solved <span class="citation"
+data-cites="fiorilla2026arc">(Fiorilla 2026c)</span>. How the two kinds
+of task were told apart is stated with the measurement <span
+class="citation" data-cites="fiorilla2026arc">(Fiorilla
+2026c)</span>.</p>
+<blockquote>
+<p><strong>Prediction 6.2 (Abstention without identification).</strong>
+A gated reasoner without an identification function, facing fresh tasks
+that require new abstractions, abstains on almost all of them and emits
+no unsupported answer; any exact solve falls inside its operational
+vocabulary.</p>
+</blockquote>
+<p>Confirmed: five predictions of this form, derived from the missing
+functions together with rates measured earlier, were committed to a
+public repository before a run of the Kiafura fragment on held-out
+public tasks, and the run confirmed four of them, the fifth being
+vacuously consistent <span class="citation"
+data-cites="fiorilla2026arc">(Fiorilla 2026c)</span>.</p>
+<blockquote>
+<p><strong>Prediction 6.3 (Majority is not identification).</strong> In
+a system with several independent candidate sources, majority agreement
+does not certify correctness: there are cases where the majority is
+wrong and a minority holds the answer.</p>
+</blockquote>
+<p>Confirmed by a preserved counterexample <span class="citation"
+data-cites="fiorilla2026arc">(Fiorilla 2026c)</span>. The prediction
+applies to every method that selects by voting over sampled
+trajectories.</p>
+<blockquote>
+<p><strong>Prediction 6.4 (Saturation of voting).</strong> In a
+generative model that selects by majority vote over its own samples, the
+gain from adding samples saturates at the accuracy of the model’s own
+preference among compatible answers; on tasks where all candidates pass
+the available checks, a verifier that only checks consistency with the
+evidence does not raise <span class="math inline">\(Q_k\)</span>.</p>
+</blockquote>
+<p>Consistent with independent results on systems built by others <span
+class="citation" data-cites="brown2024large Chen_2024">(Brown et al.
+2024; L. Chen et al. 2024)</span>, which Proposition 4.1 explains. Its
+quantitative form, that the level at which voting stops is the share of
+queries on which the generator’s favourite is correct, is still to be
+tested.</p>
+<p>Each prediction is anchored in a missing function, each could have
+failed, and each locates a failure in a named part. The same reading
+applies to any design. For large language models used as reasoners, the
+floor functions most at risk are identification, when it is delegated to
+sampling and voting, and the evaluation boundary, when benchmark data
+can enter construction through pretraining.</p>
+</section>
+<section id="sec:objects" class="level1">
+<h2>7 The objects of the theory</h2>
+<p>The floor needs only the definitions of Section 2. Describing and
+building a reasoner that sits on it needs more: how a solution is
+represented, what memory keeps, how context stays bounded, what an
+unwarranted claim is, how control meets a residual it cannot move, and
+what counts as new. This section defines these objects once; the
+ceiling, and any architecture described in RT’s terms, uses them without
+redefinition.</p>
+<section id="solutions" class="level2">
+<h3>7.1 Solutions</h3>
+<blockquote>
+<p><strong>Definition 7.1 (Solution Vector).</strong> An operational
+solution is described by seven coordinates <span
+class="math inline">\(Z=(\Phi,H,\Theta,\Pi,R,V,B)\)</span>: the
+representation <span class="math inline">\(\Phi\)</span> in which the
+problem is expressed; the executable graph <span
+class="math inline">\(H\)</span> of typed operators and causal
+dependencies; the parameters and bindings <span
+class="math inline">\(\Theta\)</span> that instantiate it; the control
+<span class="math inline">\(\Pi\)</span> that activates, orders,
+branches and corrects; the residual <span
+class="math inline">\(R\)</span>, the operational difference between
+current behaviour and objective; the verification and stopping contract
+<span class="math inline">\(V\)</span>; and the resources <span
+class="math inline">\(B\)</span>.</p>
+</blockquote>
+<p>“Vector” is logical, not numerical. Seven disconnected buckets are
+not enough: the relations among coordinates are causal information, an
+operator consumes a representation, a binding instantiates a role, a
+residual attributes error to a coordinate, a verifier certifies an
+effect, a path consumes budget. A natural realisation is a typed
+hierarchical causal hypergraph. The Solution Vector describes a solution
+trajectory; it is not the anatomy of a reasoner.</p>
+<p>For a candidate solution RT separates four properties. It is
+<em>expressible</em> if the formalism can describe it;
+<em>contained</em> if it lies in the closure of available memory and
+transformations; <em>identifiable</em> if the evidence distinguishes it
+from the alternatives; and <em>reachable</em> if a controller can
+construct it within the budget. Given examples <span
+class="math inline">\(D=\{(x_i,y_i)\}\)</span>, the exact-fit set is
+<span class="math inline">\(\Omega_D=\{h: h(x_i)=y_i\ \forall
+i\}\)</span>; when many candidates are equivalent on the evidence they
+are best held as a region rather than enumerated, which saves work
+without pretending to identify.</p>
+<blockquote>
+<p><strong>Proposition 7.1 (Grammar closure is representational
+sufficiency).</strong> If every target solution of a finite corpus has a
+derivation in the closure of an open typed grammar <span
+class="math inline">\(G\)</span>, then <span
+class="math inline">\(G\)</span> is representationally sufficient for
+that corpus. This does not imply that any controller can identify or
+reach those derivations within budget.</p>
+</blockquote>
+</section>
+<section id="memory-and-cognitive-capital" class="level2">
+<h3>7.2 Memory and cognitive capital</h3>
+<blockquote>
+<p><strong>Definition 7.2 (Evidential and operational memory).</strong>
+<em>Evidential memory</em> preserves what occurred: inputs and outputs,
+observations, conditions, provenance, results and failures.
+<em>Operational memory</em> preserves verified control in frozen form:
+procedures, relations between conditions and actions, invariants,
+corrections, exclusions, verified trajectories and conditions of
+applicability.</p>
+</blockquote>
+<p>Three things can be frozen, and they are not the same. A <em>frozen
+result</em> maps a problem to an answer. A <em>frozen procedure</em>
+maps a class of problems and its visible parameters to an answer. A
+<em>frozen discovery control</em> generates hypotheses, derives their
+consequences, measures the residual, transforms hypotheses or
+representation, verifies and consolidates: it does not contain future
+ideas, it contains a policy that makes them producible and testable.</p>
+<blockquote>
+<p><strong>Definition 7.3 (Cognitive capital).</strong> Cognitive
+capital is verified past reasoning kept as operational memory, so that
+later compatible problems cost less. It is <em>executive</em> when it
+applies or adapts known control; <em>generative</em> when its use
+produces hypotheses, compositions or representations not stored as
+complete artifacts; <em>transformational</em> when it proposes and
+validates changes to the representation, grammar or operator basis
+itself.</p>
+</blockquote>
+<blockquote>
+<p><strong>Proposition 7.2 (Frozen-control reuse).</strong> If a
+verified trajectory can be represented as an operational artifact with
+open parameters, valid applicability conditions and cheaper activation
+and adaptation than fresh reconstruction, then storing it can reduce
+fresh work on later compatible tasks.</p>
+</blockquote>
+<blockquote>
+<p><strong>Proposition 7.3 (A fixed mechanism need not give fixed
+outputs).</strong> If a transition or generation mechanism <span
+class="math inline">\(F_\theta\)</span> stays fixed while state, memory,
+input, evidence or seed vary, the outputs it can realise are not limited
+to artifacts stored as complete outputs in memory.</p>
+</blockquote>
+<p><em>Proof.</em> A fixed adder realises sums it has never stored; any
+fixed mechanism whose output depends on varying input does the same.
+<span class="math inline">\(\square\)</span></p>
+<blockquote>
+<p><strong>Proposition 7.4 (Generative capital).</strong> If a frozen
+artifact <span class="math inline">\(a\)</span>, applied to new
+task-visible state, generates a hypothesis <span
+class="math inline">\(h\)</span> not stored as a complete artifact, and
+<span class="math inline">\(h\)</span> is verified under a named claim,
+then <span class="math inline">\(a\)</span> functions as generative
+cognitive capital for that claim and domain.</p>
+</blockquote>
+<p>Propositions 7.2, 7.3 and 7.4 are conditional; whether a real memory
+satisfies their premises is measured, not assumed. The value of an
+artifact can be written as its generative density, <span
+class="math inline">\(\rho(a)\)</span>, verified capacity enabled per
+unit of storage, activation and adaptation cost. Only verified gains in
+reachable capability count as capacity enabled, not candidate counts or
+surface novelty. A frozen result is not generative capital; a stored
+discovery procedure can be, even before any of its future outputs
+exists.</p>
+</section>
+<section id="differentiation-integration-and-families" class="level2">
+<h3>7.3 Differentiation, integration and families</h3>
+<blockquote>
+<p><strong>Definition 7.4 (Differentiation and integration).</strong>
+<em>Differentiation</em> turns a verified experience into operational
+factors: it separates invariants from bindings, causal operators from
+implementation detail, reusable control from the source trajectory,
+applicability from provenance, and verification from generation.
+<em>Integration</em> is the forward process: task-visible evidence and
+operational memory are combined into a Solution Vector and a verified
+trajectory.</p>
+</blockquote>
+<p>A source trajectory is not an operational factor because it has been
+converted into a graph or stripped of a few literals. Passing the
+<em>copy barrier</em> requires typed interfaces, free parameters,
+applicability conditions visible from the task, counterfactual validity,
+and the ability to take part in compositions the factor was not
+extracted from.</p>
+<p>A <em>solution family</em> is a class of solution graphs that share a
+causal skeleton and differ in contingent parameters, bindings,
+orientations, counts, roles or branches: <span
+class="math inline">\(F=(E_F,I_F,T_F,\Theta_F,\Pi_F,R_F,V_F,B_F)\)</span>,
+with supported experiences <span class="math inline">\(E_F\)</span>,
+causal invariants <span class="math inline">\(I_F\)</span> and an open
+template <span class="math inline">\(T_F\)</span>. Families form at
+least a specialisation graph; that they form a concept lattice, with
+<span class="math inline">\(F_a\preceq F_b\)</span> exactly when <span
+class="math inline">\(E_a\subseteq E_b\)</span> and <span
+class="math inline">\(I_a\supseteq I_b\)</span>, holds only under
+explicit closure assumptions on the experience–attribute relation and is
+an open construction. Description length <span class="citation"
+data-cites="Rissanen_1978">(Rissanen 1978)</span> can guide splitting
+and merging, <span class="math inline">\(C(F)=L(T_F)+\sum_{H_i\in
+E_F}L(H_i\mid T_F)\)</span>, but by Theorem 4.5 it is not a proof of
+capacity. <em>Semantic Mengoli</em> is the minimisation that removes
+everything not causally necessary to preserve a target behaviour; it
+reduces representation, activation or search, not merely syntax.</p>
+<blockquote>
+<p><strong>Proposition 7.5 (Support is not generality).</strong> The
+number of experiences that support an artifact does not by itself
+determine its causal role or transferability. A singleton with an open
+interface can transfer; a frequent artifact can be useless.</p>
+</blockquote>
+<p><em>Proof.</em> A lookup entry seen once can carry an open,
+parameterised relation that a later task instantiates, and an entry seen
+many times can be specific to its sources; support count is a fact about
+construction, not about the relation’s interface. <span
+class="math inline">\(\square\)</span></p>
+<p>A singleton family is admissible as evidence; promoting it to a
+generative operator requires an open interface, counterfactual validity,
+composition, residual correction or observed transfer.</p>
+</section>
+<section id="context" class="level2">
+<h3>7.4 Context</h3>
+<p>Let <span class="math inline">\(M_t\)</span> be persistent evidential
+and operational memory, <span class="math inline">\(q_t\)</span> the
+current task state and <span class="math inline">\(A_t\subseteq
+M_t\)</span> the part activated for the episode. The active working
+state is <span class="math inline">\(W_t=q_t\cup A_t\cup\{\text{current
+trajectory}\}\)</span>.</p>
+<blockquote>
+<p><strong>Definition 7.5 (Effective context).</strong> The effective
+context of an episode is <span
+class="math inline">\(C^{\mathrm{eff}}_t=W_t\cup\mathrm{Reachable}(M_t,q_t,\Pi_t,B_t)\)</span>:
+what can actually influence the trajectory within budget. It separates
+stored capacity, addressable capacity, activatable capacity and
+operational context. <em>Context virtualisation</em> is the use of a
+finite active state over persistent, selectively addressable memory
+whose size grows independently of the working window.</p>
+</blockquote>
+<blockquote>
+<p><strong>Proposition 7.6 (Virtualised context).</strong> If persistent
+memory <span class="math inline">\(M\)</span> exceeds active state <span
+class="math inline">\(W\)</span>, and a routing and activation mechanism
+can make the relevant subset <span class="math inline">\(A\subseteq
+M\)</span> causally available within budget without materialising <span
+class="math inline">\(M\)</span>, then the effective context exceeds the
+size of the active state.</p>
+</blockquote>
+<p>Proposition 7.6 does not imply perfect recall, bounded routing cost
+under unbounded growth, or literally infinite information. It requires
+stable addressing, provenance, relevance routing, explicit activation
+cost, deactivation, detection of missing context, versioning and a check
+that what is retrieved applies. A long token window is one
+implementation of working state, not of memory: everything in it
+competes for compute, evidence and executable control are not
+distinguished, and it still ends.</p>
+</section>
+<section id="speculation-and-emission" class="level2">
+<h3>7.5 Speculation and emission</h3>
+<blockquote>
+<p><strong>Definition 7.6 (Unjustified emission).</strong> An
+unjustified emission is an external claim whose asserted epistemic
+status is not supported by the named verification, evidence and
+provenance available to the reasoner.</p>
+</blockquote>
+<p>Internal hypotheses may be wrong, incomplete or mutually
+inconsistent; that is speculation, not hallucination. Emitting an
+unverified candidate as fact, omitting known ambiguity, reporting
+reconstruction as transfer, or suppressing a failed verification are
+unjustified emissions. A justified abstention is preferable to any of
+them. External claims carry a status: verified, supported but
+incomplete, hypothesis, uncertain, or abstention.</p>
+</section>
+<section id="control-and-the-residual" class="level2">
+<h3>7.6 Control and the residual</h3>
+<p>A generic discrete reasoning dynamics is <span
+class="math inline">\(x_{k+1}=T(x_k,u_k)\)</span>, <span
+class="math inline">\(o_k=E(x_k)\)</span>, <span
+class="math inline">\(e_k=R(o_k,g)\)</span>, where <span
+class="math inline">\(u\)</span> is an admissible structural action,
+<span class="math inline">\(E\)</span> execution or prediction, <span
+class="math inline">\(g\)</span> the objective information available and
+<span class="math inline">\(e\)</span> the residual. The control problem
+is to drive the relevant residual into an acceptance region while
+keeping evidence boundaries and the budget viable. <em>Discrete
+structural descent</em> (DSD) is residual-driven correction of this kind
+in a discrete, non-differentiable space: execute or predict, measure the
+residual, apply an admissible structural action, execute again, until
+the target is within tolerance or the controller diagnoses that the
+action basis cannot control the residual. It requires executable
+consequences, observable feedback and a controllable action space, not
+differentiability. A design principle, not a result, accompanies it,
+<em>noise shaping</em>: moving nuisance and ambiguity out of the channel
+that identification and control read, so that what they read is
+increasingly the structure that decides the answer, never by hiding
+error that bears on acceptance. Whether a general law links error
+growth, feedback bandwidth and corrective authority is conjecture C3;
+data-rate theorems in control <span class="citation"
+data-cites="Minero_2009">(Minero et al. 2009)</span> are the bound any
+such law must improve on.</p>
+<blockquote>
+<p><strong>Proposition 7.7 (Uncontrollable residual).</strong> Fix a
+sufficiently complete state, an admissible transition system, an initial
+state and an acceptance criterion, and let a residual component start
+outside its acceptance range. If that component is invariant under every
+admissible transition from every state reachable from the initial state,
+then no trajectory of the system reaches acceptance. If the target is
+reachable by a larger system, some element of the declared boundary must
+change: evidence, representation, action basis or another stated
+assumption.</p>
+</blockquote>
+<p><em>Proof.</em> By induction on the length of a transition sequence,
+the component keeps its initial value on every reachable state, which
+lies outside acceptance. <span
+class="math inline">\(\square\)</span></p>
+<p>The quantifier over all reachable states matters. Residuals <span
+class="math inline">\(1,1,0\)</span> along <span
+class="math inline">\(x_0\to x_1\to x_2\)</span> show that a neutral
+first move can be necessary; a greedy plateau, sampled one-step
+exhaustion or a timeout is not evidence of invariance. Where invariance
+holds, searching harder in the same basis is waste, and the right move
+is to change the basis.</p>
+</section>
+<section id="novelty-and-open-ended-reasoners" class="level2">
+<h3>7.7 Novelty and open-ended reasoners</h3>
+<p>Let <span class="math inline">\(M_t\)</span> be operational memory,
+<span class="math inline">\(G_t\)</span> the current grammar, <span
+class="math inline">\(\Pi_t\)</span> the controller and <span
+class="math inline">\(\mathcal{C}_B(G_t,M_t,\Pi_t)\)</span> the
+hypotheses reachable within budget <span
+class="math inline">\(B\)</span>. A hypothesis <span
+class="math inline">\(h\)</span> is <em>retrieval</em> (N0) if <span
+class="math inline">\(h\in M_t\)</span>; <em>combinational</em> (N1) if
+<span class="math inline">\(h\notin M_t\)</span> but <span
+class="math inline">\(h\in\mathrm{Closure}(G_t,M_t)\)</span>;
+<em>exploratory</em> (N2) if it is in that closure and had not been
+reached before; <em>transformational</em> (N3) if <span
+class="math inline">\(h\notin\mathcal{C}_B(G_t,M_t,\Pi_t)\)</span> and
+the reasoner constructs an extension <span
+class="math inline">\(G_{t+1}=\Omega(G_t,M_t,r_t,E_t)\)</span> under
+which <span class="math inline">\(h\)</span> becomes reachable;
+<em>historical</em> (N4) if it is new relative to the human record. The
+scale follows <span class="citation" data-cites="Boden_1998">Boden
+(1998)</span>. Reachability alone cannot separate N2 from N3: an N3
+claim must name the changed grammar, its reference semantics, and
+whether the change is expressive or a conservative reorganisation.</p>
+<blockquote>
+<p><strong>Proposition 7.8 (Reachable-closure expansion).</strong> Under
+the same task, evidence boundary and resource accounting, a verified
+change from <span class="math inline">\(K_t\)</span> to <span
+class="math inline">\(K_{t+1}\)</span> is capacity-expanding relative to
+budget <span class="math inline">\(B\)</span> when <span
+class="math inline">\(\mathcal{C}_B(K_t)\subsetneq\mathcal{C}_B(K_{t+1})\)</span>.
+Better search ordering or compiled macros can produce this expansion
+without making anything new expressible.</p>
+</blockquote>
+<p>Reasoning has an inner loop that searches, composes and corrects
+inside the current grammar, and an outer loop that changes the grammar
+when the current basis cannot control a persistent residual
+(Proposition 7.7). An <em>idea</em>, in RT, is a candidate
+transformation of the epistemic or operational state that generates new
+controllable consequences: it must be operationally novel,
+consequential, testable, fertile and promotable. A <em>bounded</em>
+reasoner works inside a fixed representational closure; an
+<em>open-ended</em> reasoner can detect that its basis is insufficient,
+propose an extension, verify it, promote it into persistent state and
+reuse it later. Open-endedness is not required for every episode; it is
+required for continuing growth across problem families that the current
+closure does not support. A fixed meta-mechanism can operate over a
+growing sequence of object-level grammars <span
+class="math inline">\(G_0\subset G_1\subset\cdots\)</span>; new ideas do
+not appear from nothing, since their information is distributed across
+the mechanism, memory, input, environment, search and verification
+feedback.</p>
+</section>
+</section>
+<section id="sec:ceiling" class="level1">
+<h2>8 The ceiling</h2>
+<p>The floor says what a reasoner cannot do without. The ceiling would
+say that it needs nothing more. Together they would fix the minimum, and
+a reasoner built there would have nothing left to optimise in its
+reasoning. We state the ceiling as conjectures; none is promoted by
+repetition.</p>
+<blockquote>
+<p><strong>Conjecture 8.1 (Minimal reasoner).</strong> The functions of
+the floor, together with state, objective, transformations, feedback,
+budget control and arrest, form a substrate-independent basis that is
+necessary and sufficient for reasoning.</p>
+</blockquote>
+<blockquote>
+<p><strong>Conjecture 8.2 (Small active core).</strong> Once durable
+memory, explicit state, control, execution and verification are
+externalised, a comparatively small neural or hybrid core suffices for
+the remaining generative and identification work.</p>
+</blockquote>
+<blockquote>
+<p><strong>Conjecture 8.3 (Effective indefinite context).</strong>
+Persistent evidential and operational memory can grow indefinitely while
+active reasoning cost stays sublinear in its size, provided
+addressability, routing, provenance and activation remain adequate.</p>
+</blockquote>
+<p>Conjectures 5.1 and 8.1 carry the claim that nothing is left to
+optimise: the first bounds the cost, the second the anatomy.
+Conjectures 8.2 and 8.3 say what the minimum looks like in practice: a
+small active core over a large passive memory whose cost of use does not
+grow with its size. Table 4 lists all twelve conjectures of RT with the
+experiment that would settle each.</p>
+<div id="tab:conj">
+<table>
+<caption><strong>Table 4.</strong> Conjectures of RT and the experiment that would settle each.
+All are open.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Conjecture</th>
+<th style="text-align: left;">Deciding experiment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C1</td>
+<td style="text-align: left;">Minimal reasoner</td>
+<td style="text-align: left;">ablate each function on a fixed task
+family; show none is redundant and none missing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C2</td>
+<td style="text-align: left;">Fresh-work principle</td>
+<td style="text-align: left;">measure episode cost against the
+unresolved difference after full reuse</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C3</td>
+<td style="text-align: left;">Cognitive-bandwidth law</td>
+<td style="text-align: left;">derive a bound relating error growth,
+feedback bandwidth and corrective authority; test it across
+substrates</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C4</td>
+<td style="text-align: left;">Abductive extension</td>
+<td style="text-align: left;">tasks whose residual lies outside the
+closure succeed only with new evidence or extension</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C5</td>
+<td style="text-align: left;">Frozen discovery control</td>
+<td style="text-align: left;">a frozen generator yields an open sequence
+of verified novelties not stored in advance</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C6</td>
+<td style="text-align: left;">Graph-native state</td>
+<td style="text-align: left;">graph state against token serialisation on
+relational tasks at equal budget</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C7</td>
+<td style="text-align: left;">Small active core</td>
+<td style="text-align: left;">a minimal identification core on an
+externalised system; measure <span class="math inline">\(C-S\)</span>
+before and after</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C8</td>
+<td style="text-align: left;">Language as interface</td>
+<td style="text-align: left;">language confined to input and output with
+no loss of internal capability</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C9</td>
+<td style="text-align: left;">Selective general generator</td>
+<td style="text-align: left;">lifecycle work of selective generation
+against monolithic inference at equal reliability</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C10</td>
+<td style="text-align: left;">Effective indefinite context</td>
+<td style="text-align: left;">active cost sublinear in memory size as
+memory grows</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C11</td>
+<td style="text-align: left;">Verified-emission frontier</td>
+<td style="text-align: left;">frontier-level generation with fewer
+unsupported claims through gating</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">C12</td>
+<td style="text-align: left;">Open-ended accumulation</td>
+<td style="text-align: left;">lifetime reachable capability grows
+without growing the active core</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-programme." class="level4">
+<h5>The programme.</h5>
+<p>The first experiment is already specified. In the Kiafura fragment
+every floor function except identification and grammar extension exists,
+and the identification deficit is localised. A minimal identification
+core, choosing among compatible candidates under the task’s output
+budget and the same gate, tests Conjecture 8.2 directly and gives the
+first measurement of Conjecture 5.1: how much of the remaining cost was
+identification. The experiment is designed in Kiafura <span
+class="citation" data-cites="fiorilla2026kiafura">(Fiorilla
+2026b)</span>; any reasoner that exposes its compatible candidates can
+host it.</p>
+<p>The conjectures are ordered by what settling them would decide. The
+identification experiment comes first because it is the cheapest and the
+most decisive: it needs no new generator and no large compute, only a
+small prior over compatible candidates added to the Kiafura fragment
+that already exists, and Theorem 4.2 says in advance how much it can
+gain. Conjectures 5.1 and 5.2 come next, since measuring the two terms
+of the floor on a fuller implementation is what would show whether
+anything above the floor remains. Conjecture 8.1 and C3 are the long
+programme: the full anatomy, and a quantitative bandwidth law (C3),
+which would have to improve on the data-rate theorems already known in
+control <span class="citation" data-cites="Minero_2009">(Minero et al.
+2009)</span>. Each step is useful on its own, and each can fail.</p>
+</section>
+</section>
+<section id="sec:llm" class="level1">
+<h2>9 Reading a language model</h2>
+<p>RT’s objects were not written for transformers, which is what makes
+them useful for reading one. Mapped onto a language-model system without
+changing their meaning (Table 5), they reject two symmetric
+simplifications. “The model only copies or retrieves” is false as a
+general account: the model constructs context-conditioned internal
+states and can produce programs and trajectories not stored as complete
+objects <span class="citation" data-cites="olsson2022incontext">(Olsson
+et al. 2022)</span>. “The model itself is the whole reasoner” is not
+justified either: prompts, tools, external memory, verifiers, sampling
+loops and developers may be causally necessary parts of the closure
+(Definition 2.3). A frontier language model is a densely entangled
+realisation of memory, transformation, routing, generation and partial
+control (Proposition 2.1).</p>
+<div id="tab:llm">
+<table>
+<caption><strong>Table 5.</strong> A functional reading of a language-model system in RT’s terms.
+It is a decomposition for causal comparison and ablation, not a
+mechanistic map of any one architecture.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">System object</th>
+<th style="text-align: left;">RT function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Trained weights</td>
+<td style="text-align: left;">executable parametric memory: persistent
+regularities, transformations and priors in one substrate</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Prompt and context</td>
+<td style="text-align: left;">current state, evidence, instructions and
+working memory</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Attention</td>
+<td style="text-align: left;">routing, association and binding between
+parts of the state</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Feed-forward and expert blocks</td>
+<td style="text-align: left;">learned transformations and feature
+construction</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Residual stream</td>
+<td style="text-align: left;">transient computational state carried
+through depth</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Output distribution, sampling</td>
+<td style="text-align: left;">local alternatives and candidate
+selection</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Autoregressive loop, chain of thought</td>
+<td style="text-align: left;">iterated trajectory construction;
+externalised scratch state and added depth</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Post-training, reinforcement learning</td>
+<td style="text-align: left;">modification of generation and control
+policy</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Tools, tests, verifiers</td>
+<td style="text-align: left;">external transformation, observation and
+claim-relative verification</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Context limit, test-time compute</td>
+<td style="text-align: left;">working-state bound and resource
+budget</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fine-tuning, memory updates</td>
+<td style="text-align: left;">persistent consolidation</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Three consequences follow. First, memory against intelligence is a
+false dichotomy for a learned model: its weights are memory that
+executes. Capability belongs to the circuit, <span
+class="math inline">\(\mathrm{Capability}=F(W,C,T,E,V)\)</span>, over
+weights, context, inference work, tools and verification, and no single
+term explains it. Second, a large context makes evidence available but
+does not transform it: premises must still be related, selected,
+composed and tested. Comparisons with human reasoning must compare whole
+closures, a model with its context, tools and verifier against a person
+with notation, books, software and colleagues, not context length
+against unaided working memory. Third, a fixed model that appends its
+own output to its input is a recurrent system; a written chain of
+thought may be genuine intermediate state, a lossy trace or a post-hoc
+account, and claim-relative verification is needed in every case.</p>
+<p>What RT adds are distinctions that the architecture alone does not
+show: generation against control; a concept built transiently in one
+inference against durable capital; reconstruction of a procedure already
+found against its reuse; the model boundary against the reasoner
+boundary; and expressibility against budgeted reachability. They lead to
+one diagnosis. The defensible critique is not that language models do
+not reason. It is that a monolithic model entangles generation, memory,
+representation and control, and may repeatedly pay the cost of general
+inference to reconstruct control that could be stored, activated and
+verified explicitly. With <span class="math inline">\(C_g\)</span> the
+cost of general generation, <span class="math inline">\(C_a\)</span> the
+cost of activating and adapting verified memory, <span
+class="math inline">\(C_{\mathrm{route}}\)</span> the cost of routing
+and <span class="math inline">\(I_{\mathrm{new}}\)</span> the indicator
+that unresolved novelty needs the general generator, a selective
+architecture pays <span
+class="math display">\[C_{\mathrm{sel}}(x)=C_{\mathrm{route}}+C_a(x)+I_{\mathrm{new}}(x)\,C_g(x)\]</span>
+where a monolithic one pays roughly <span
+class="math inline">\(C_g(x)\)</span> on every episode. Whether the
+selective path wins over the whole lifecycle, including training,
+distillation, storage, verification and maintenance, is conjecture C9,
+the practical form of the fresh-work principle (Conjecture 5.1) for
+language models.</p>
+<p>The reading yields predictions, all still to be tested, that can
+fail: removing operational memory raises fresh work even when source
+capability remains; removing the generative core keeps covered skills
+but loses grammar extension; removing verification raises unsupported
+claims; serialising a relational state into language raises ambiguity or
+work on structurally equivalent tasks; a repeated compatible task costs
+less after verified consolidation than at first discovery; the smallest
+high-performing closure may be a small model with external memory and
+control rather than a larger model alone; and long context improves the
+availability of evidence without replacing transformation and control.
+Post-training by reinforcement learning from human feedback <span
+class="citation" data-cites="Ouyang_2022">(Ouyang et al. 2022)</span>
+is, in these terms, a change to generation and control policy made
+outside the episode by developers, which is why Theorem 4.3 assigns its
+effects to the enlarged closure that includes them.</p>
+</section>
+<section id="sec:fail" class="level1">
+<h2>10 How claims fail</h2>
+<p>Most invalid claims about reasoning systems come from conflating
+quantities that RT keeps apart. Table 6 lists the twelve recurring cases
+with the diagnostic that separates them.</p>
+<div id="tab:fail">
+<table>
+<caption><strong>Table 6.</strong> Recurring conflations and their diagnostics.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Conflation</th>
+<th style="text-align: left;">Diagnostic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">semantic copy taken for abstraction</td>
+<td style="text-align: left;">remove source-specific support; test
+counterfactual, open reuse</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">syntactic sharing taken for causal
+sharing</td>
+<td style="text-align: left;">compare causal effect, preconditions,
+typed interface and residual correction</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">source fit taken for transfer</td>
+<td style="text-align: left;">leave one experience out; prospective
+transfer (Theorem 4.4)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">exact fit taken for identification</td>
+<td style="text-align: left;">hold final candidates as regions; separate
+reachability from selection (Theorem 4.1)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">containment taken for reachability</td>
+<td style="text-align: left;">measure actual controller work and false
+pruning (Theorem 5.1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">late cost accounting</td>
+<td style="text-align: left;">charge cost before each expansion, not
+after completion</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">frequency taken for generativity</td>
+<td style="text-align: left;">open interface, counterfactual validity
+and transfer (Proposition 7.5)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">compression taken for reasoning</td>
+<td style="text-align: left;">separate description length from reachable
+verified capacity (Theorem 4.5)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">developer contamination</td>
+<td style="text-align: left;">causal provenance; freeze before evidence
+(Theorem 4.3)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a tool or model credited for the
+closure</td>
+<td style="text-align: left;">attribute capability to the closure that
+contains every evidence-sensitive dependency (Definition 2.3)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">complete representation taken for complete
+control</td>
+<td style="text-align: left;">certify representation, reachability and
+identification separately (Proposition 7.1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">energy claims without lifecycle
+accounting</td>
+<td style="text-align: left;">include construction, storage, retrieval,
+adaptation, verification, failed search and amortisation
+(Proposition 5.1)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="sec:new" class="level1">
+<h2>11 What is new</h2>
+<p>Several ingredients of RT are established results, and RT uses them
+as such. That fitting finite evidence does not determine a rule is the
+classical problem of identification <span class="citation"
+data-cites="Gold_1967">(Gold 1967)</span> and of version spaces <span
+class="citation" data-cites="Mitchell_1982">(Mitchell 1982)</span>. That
+the best <span class="math inline">\(k\)</span> choices under a known
+posterior are the <span class="math inline">\(k\)</span> most probable
+classes is elementary decision theory, and the information bound of
+Theorem 4.2 is a standard counting argument. Evaluation leakage,
+selective prediction <span class="citation"
+data-cites="geifman2017selective">(Geifman and El-Yaniv 2017)</span>,
+the value of computation <span class="citation"
+data-cites="Russell_1991">(S. Russell and Wefald 1991)</span> and
+library learning <span class="citation" data-cites="Ellis_2021">(Ellis
+et al. 2021)</span> are mature lines.</p>
+<p>What RT adds is four things.</p>
+<ol>
+<li><p><em>A minimum organised by requirement.</em> Three functions are
+irreducible relative to stated requirements, and each has a separation
+theorem; a fourth is conditional on a stated conjecture. The
+organisation turns a set of known cautions into a checklist that any
+reasoner can be held to (Section 4, Table 3).</p></li>
+<li><p><em>A rule of attribution.</em> A capability belongs to the
+closure that absorbed the evidence (Theorem 4.3 and Proposition 4.3),
+which turns arguments about contamination into a question about which
+components a claim includes.</p></li>
+<li><p><em>A measurable form of the cost floor.</em> Conjecture 5.2
+splits irreducible work into the description of the answer given memory
+and the bits needed to choose it, which gives learning a definition,
+shortening the first term, and gives the identification organ a price,
+the second.</p></li>
+<li><p><em>An instrument for failures.</em> The decomposition <span
+class="math inline">\(S=C\cdot Q_k\)</span> with the multiplicity <span
+class="math inline">\(K\)</span>, the bound of Theorem 4.2 applied to
+it, and the limit of voting in Proposition 4.1 together say, for any
+system, whether a failure is one of generation or of identification, how
+much the second can be reduced and by what kind of information. The
+account explains published behaviour of systems built by others
+(Section 4.3).</p></li>
+</ol>
+<p>The definitions, the objects of Section 7 and the reading of language
+models in Section 9 are the frame in which these contributions are
+stated and tested.</p>
+</section>
+<section id="sec:related" class="level1">
+<h2>12 Related work</h2>
+<section id="measuring-intelligence." class="level4">
+<h5>Measuring intelligence.</h5>
+<p><span class="citation" data-cites="chollet2019measure">Chollet
+(2019)</span> defines intelligence as skill-acquisition efficiency and
+motivates benchmarks that control for priors and experience. RT shares
+the view that a score is not a capability, and Theorem 4.2 adds a
+constructive counterpart to his treatment of priors: wherever the
+evidence leaves several compatible hypotheses, the least a reasoner must
+contain to choose among them is a prior, and the number of bits it must
+supply is fixed by <span class="math inline">\(K\)</span> and the output
+contract. Chollet asks how efficient a system is relative to its priors;
+RT asks how small a system can be, and finds that part of the answer is
+a prior of known size.</p>
+</section>
+<section id="bounded-and-computational-rationality." class="level4">
+<h5>Bounded and computational rationality.</h5>
+<p>From bounded rationality <span class="citation"
+data-cites="Simon_1955">(Simon 1955)</span> through metareasoning <span
+class="citation" data-cites="Russell_1991 Russell_1997">(S. Russell and
+Wefald 1991; Stuart J. Russell 1997)</span> and bounded optimality <span
+class="citation" data-cites="Russell_1995">(S. J. Russell and
+Subramanian 1995)</span> to computational rationality <span
+class="citation" data-cites="Gershman_2015">(Gershman, Horvitz, and
+Tenenbaum 2015)</span> and resource-rational analysis <span
+class="citation" data-cites="Lieder_2019">(Lieder and Griffiths
+2019)</span>, computation is a resource to allocate well. RT takes its
+budget axiom from this tradition. The difference is the object: resource
+rationality optimises a policy inside a given architecture, while RT
+asks which architecture is the least one that reasons.</p>
+</section>
+<section id="psychology-of-reasoning." class="level4">
+<h5>Psychology of reasoning.</h5>
+<p>Mental-model theory <span class="citation"
+data-cites="Johnson_Laird_2010">(Johnson-Laird 2010)</span> and
+dual-process accounts <span class="citation"
+data-cites="Evans_2008">(Evans 2008)</span> explain human reasoning and
+its economies. Human reasoning is one case of RT’s definition. The
+separation of fast proposals from deliberate checks has a natural
+reading as the separation of generation from the gate.</p>
+</section>
+<section id="cybernetics-active-inference-and-extended-cognition."
+class="level4">
+<h5>Cybernetics, active inference and extended cognition.</h5>
+<p>The closed loop of Definition 2.1 descends from cybernetics <span
+class="citation" data-cites="Rosenblueth_1943">(Rosenblueth, Wiener, and
+Bigelow 1943)</span>; active inference treats reasoning as policy
+selection that reduces uncertainty among hypotheses <span
+class="citation" data-cites="Friston_2026">(Friston et al. 2026)</span>;
+and the extended-mind and distributed-cognition lines place tools and
+external representations inside the cognitive system <span
+class="citation" data-cites="Clark_1998 Hutchins_1995">(Clark and
+Chalmers 1998; Hutchins 1995)</span>. RT reuses these as prior art. RT
+adds a membership criterion: the feedback must change the status of
+claims, which separates reasoning from regulation and keeps the minimum
+from collapsing to a regulator.</p>
+</section>
+<section id="architectures-and-reuse." class="level4">
+<h5>Architectures and reuse.</h5>
+<p>Soar <span class="citation" data-cites="Laird_1986">(Laird,
+Rosenbloom, and Newell 1986)</span> and ACT-R <span class="citation"
+data-cites="Anderson_2004">(Anderson et al. 2004)</span> are complete
+designs, and chunking in Soar is an early form of compiled cognitive
+capital. Library learning <span class="citation"
+data-cites="Ellis_2021">(Ellis et al. 2021)</span> grows reusable
+abstractions, and external-memory agents <span class="citation"
+data-cites="packer2023memgpt">(Packer et al. 2023)</span> separate
+persistent from active context. These systems realise parts of the
+floor. RT supplies the claim that the parts are irreducible and the
+conjecture that they are enough. <span class="citation"
+data-cites="Lake_2016">Lake et al. (2016)</span> argue for machines that
+learn and think like people; RT asks what any machine must contain to
+reason at least cost, whether or not it resembles people.</p>
+</section>
+<section id="identification-and-selection." class="level4">
+<h5>Identification and selection.</h5>
+<p>Identification in the limit <span class="citation"
+data-cites="Gold_1967">(Gold 1967)</span> is the asymptotic ancestor of
+Theorem 4.1. Selective prediction <span class="citation"
+data-cites="geifman2017selective">(Geifman and El-Yaniv 2017)</span> is
+the statistical counterpart of the gate. Self-consistency <span
+class="citation" data-cites="wang2022selfconsistency">(Wang et al.
+2022)</span> selects by majority; Proposition 4.1 says where it stops
+and Prediction 6.3 why it cannot replace identification. Repeated
+sampling <span class="citation" data-cites="brown2024large">(Brown et
+al. 2024)</span> and compound systems of many calls <span
+class="citation" data-cites="Chen_2024">(L. Chen et al. 2024)</span>
+supply the independent evidence of Section 4.3.</p>
+</section>
+</section>
+<section id="sec:scope" class="level1">
+<h2>13 Scope</h2>
+<p>The floor of function is proved under RT’s definitions, except
+grammar extension; the ceiling is stated as conjecture. The theorems are
+separations and make no assumption about the substrate. The witnesses
+come from the Kiafura fragment on one family of tasks and from published
+results of others on sampling and voting; the quantitative level at
+which voting stops is the next test (Prediction 6.4). The novelty
+taxonomy needs an explicit reference grammar to be applied, and its
+boundary between N2 and N3 is open. The claim that a reasoner built to
+the minimum has nothing left to optimise in its reasoning rests on
+Conjectures 8.1 and 5.1. Settling them is the work that follows.</p>
+</section>
+<section id="sec:conclusion" class="level1">
+<h2>14 Conclusion</h2>
+<p>Reasoning Theory asks what is the least a system needs in order to
+reason, and answers in two halves. The floor is proved under its
+definitions: identification apart from fit, a gate between candidates
+and claims and an evaluation boundary cannot be dropped, grammar
+extension joins them where transformational novelty is required and a
+stated conjecture holds, and the reuse of verified control is what
+lowers the cost toward the floor. The ceiling is stated as conjectures,
+each with the experiment that would settle it. Among the consequences,
+the bound on identification explains how sampling and voting behave in
+systems built by others, and the predictions drawn from missing
+functions held on the Kiafura fragment. The next step is the
+identification experiment, whose gain the theory bounds in advance.</p>
+</section>
+<section id="acknowledgements" class="level1 unnumbered">
+<h2 class="unnumbered">Acknowledgements</h2>
+<p>Generative AI tools were used as engineering and editing assistants
+under the author’s direction.</p>
+</section>
+<section id="app:notation" class="level1">
+<h2>A Notation</h2>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span
+class="math inline">\(x_k\)</span></td>
+<td style="text-align: left;">reasoning state</td>
+<td style="text-align: left;"><span
+class="math inline">\(u_k\)</span></td>
+<td style="text-align: left;">admissible structural action</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span
+class="math inline">\(T\)</span></td>
+<td style="text-align: left;">transition</td>
+<td style="text-align: left;"><span
+class="math inline">\(E\)</span></td>
+<td style="text-align: left;">execution or consequence map</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span
+class="math inline">\(g\)</span></td>
+<td style="text-align: left;">objective information available</td>
+<td style="text-align: left;"><span class="math inline">\(R\)</span>,
+<span class="math inline">\(e_k\)</span></td>
+<td style="text-align: left;">residual map, observed residual</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(b_k\)</span>,
+<span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">budget state, budget</td>
+<td style="text-align: left;"><span
+class="math inline">\(Z\)</span></td>
+<td style="text-align: left;">Solution Vector <span
+class="math inline">\((\Phi,H,\Theta,\Pi,R,V,B)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span
+class="math inline">\(D\)</span></td>
+<td style="text-align: left;">evidence, examples</td>
+<td style="text-align: left;"><span
+class="math inline">\(\Omega_D\)</span></td>
+<td style="text-align: left;">hypotheses exact on <span
+class="math inline">\(D\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span
+class="math inline">\(G\)</span></td>
+<td style="text-align: left;">grammar</td>
+<td style="text-align: left;"><span
+class="math inline">\(\mathrm{Closure}(G)\)</span></td>
+<td style="text-align: left;">structures generable from <span
+class="math inline">\(G\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span
+class="math inline">\(\mathcal{C}_B(K)\)</span></td>
+<td style="text-align: left;">reachable within budget <span
+class="math inline">\(B\)</span></td>
+<td style="text-align: left;"><span
+class="math inline">\(F\)</span></td>
+<td style="text-align: left;">solution family</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(M_t\)</span>,
+<span class="math inline">\(W_t\)</span></td>
+<td style="text-align: left;">persistent memory, active state</td>
+<td style="text-align: left;"><span class="math inline">\(K\)</span>,
+<span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">compatible classes, outputs allowed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(C\)</span>,
+<span class="math inline">\(Q_k\)</span>, <span
+class="math inline">\(S\)</span></td>
+<td style="text-align: left;">availability, identification quality,
+success</td>
+<td style="text-align: left;"><span
+class="math inline">\(\rho(a)\)</span></td>
+<td style="text-align: left;">generative density of artifact <span
+class="math inline">\(a\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="app:syllogisms" class="level1">
+<h2>B Canonical arguments</h2>
+<p>These are compact argument chains, not substitutes for the proofs in
+the text.</p>
+<ol>
+<li><p><em>Feedback to controlled reasoning.</em> A generated candidate
+can be right or wrong; without consequence-sensitive feedback its
+correctness cannot change continuation; reasoning requires a trajectory
+controlled by consequences; so generation alone is not enough. Feedback
+may act on terminal acceptance even with a single candidate.</p></li>
+<li><p><em>Memory to cognitive capital.</em> Solving a new problem can
+require costly exploration and verification; a verified control relation
+can persist in operational memory; reusing it avoids repeating part of
+that work; so verified past reasoning can become future capacity at
+lower marginal cost.</p></li>
+<li><p><em>Finite resources to reachability.</em> Every realised
+reasoner has finite resources; some formally available solutions cost
+more than the budget; they cannot be reached in that run; so
+expressibility and containment differ from reachability.</p></li>
+<li><p><em>Exact fit to non-identification.</em> Finite examples
+constrain without always determining a hypothesis; distinct hypotheses
+can agree on every example and disagree elsewhere; so exact fit does not
+guarantee identification.</p></li>
+<li><p><em>Exposure to attribution.</em> Evaluation evidence that
+changes a developer or learner changes the tested system; later success
+depends causally on that evidence; so the capability belongs to the
+enlarged closure, not to the runtime as it was before exposure.</p></li>
+<li><p><em>Corpus to generative memory.</em> Solved experiences may
+share causal operators while differing in bindings and composition;
+differentiation can separate invariants from bindings; open operators
+can be recombined under new bindings; so a finite corpus can yield a
+memory whose generative closure exceeds the stored solutions, provided
+the extracted artifacts are open, identifiable and reachable.</p></li>
+<li><p><em>Orthogonal residual to extension.</em> Proposition 7.7: an
+invariant residual component under every admissible transition from
+every reachable state cannot be removed inside the system; some element
+of the boundary must change.</p></li>
+<li><p><em>Support count to generality.</em> An artifact may be observed
+once and still have an open, parameterisable interface that a later task
+instantiates; singleton support does not imply
+task-specificity.</p></li>
+</ol>
+</section>
+<section id="app:open" class="level1">
+<h2>C Open problems</h2>
+<p>The programme’s open problems, grouped by the part of the theory they
+would close.</p>
+<div class="center">
+<table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Area</th>
+<th style="text-align: left;">Open problems</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Anatomy and boundary</td>
+<td style="text-align: left;">necessary and sufficient functions;
+identifying minimal closures in distributed systems; when an explicit
+model is needed; separating co-realised functions by intervention</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Reachability and control</td>
+<td style="text-align: left;">a law relating success to grammar size,
+memory, activation, feedback, branching and budget; a feedback-bandwidth
+law (C3); sound certificates of uncontrollability; admitting an
+expensive generator only when the residual requires it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Identification</td>
+<td style="text-align: left;">legitimate priors and selectors for
+hypotheses equivalent on the evidence without leakage; the effect of
+partitioning evidence across memories</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Memory and capital</td>
+<td style="text-align: left;">valuing reusable control under differing
+construction, activation, verification and failure costs; safe promotion
+of experience into memory; automatic discovery of causal families;
+consolidation without loss of flexibility</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Novelty and open-endedness</td>
+<td style="text-align: left;">causal measurement of N0–N4; the N2/N3
+boundary; frozen generative control that keeps producing verified
+novelty; autonomous grammar extension that transfers; two-timescale
+growth with a bounded active core</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Substrate and language</td>
+<td style="text-align: left;">graph-native state against token
+serialisation; confining language to transduction without moving
+reasoning into the transducer; leakage across the transducer boundary;
+the size of the smallest sufficient active core</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Context and emission</td>
+<td style="text-align: left;">effective indefinite context with bounded
+routing cost; preserving speculation while keeping external claims
+verified or honestly labelled</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Lifecycle and access</td>
+<td style="text-align: left;">end-to-end energy after distillation and
+verification; comparison with monolithic inference at matched
+capability; reduction of the hardware, energy and capital needed for
+advanced reasoning</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Validity</td>
+<td style="text-align: left;">comparison across symbolic, neural,
+biological, collective and hybrid systems; which conclusions drawn where
+verification is exact survive in domains with weak verification, noise,
+delay and language</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-Anderson_2004" class="csl-entry" role="listitem">
+Anderson, John R., Daniel Bothell, Michael D. Byrne, Scott Douglass,
+Christian Lebiere, and Yulin Qin. 2004. <span>“An Integrated Theory of
+the Mind.”</span> <em>Psychological Review</em> 111 (4): 1036–60. <a
+href="https://doi.org/10.1037/0033-295x.111.4.1036">https://doi.org/10.1037/0033-295x.111.4.1036</a>.
+</div>
+<div id="ref-Boden_1998" class="csl-entry" role="listitem">
+Boden, Margaret A. 1998. <span>“Creativity and Artificial
+Intelligence.”</span> <em>Artificial Intelligence</em> 103 (1-2):
+347–56. <a
+href="https://doi.org/10.1016/s0004-3702(98)00055-1">https://doi.org/10.1016/s0004-3702(98)00055-1</a>.
+</div>
+<div id="ref-brown2024large" class="csl-entry" role="listitem">
+Brown, Bradley, Jordan Juravsky, Ryan Ehrlich, Ronald Clark, Quoc V. Le,
+Christopher Ré, and Azalia Mirhoseini. 2024. <span>“Large
+<span>Language</span> <span>Monkeys</span>: <span>Scaling</span>
+<span>Inference</span> <span>Compute</span> with <span>Repeated</span>
+<span>Sampling</span>.”</span> <em>arXiv Preprint arXiv:2407.21787</em>.
+<a
+href="https://doi.org/10.48550/arXiv.2407.21787">https://doi.org/10.48550/arXiv.2407.21787</a>.
+</div>
+<div id="ref-Chen_2024" class="csl-entry" role="listitem">
+Chen, Lingjiao, Jared Davis, Boris Hanin, Peter Bailis, Ion Stoica,
+Matei Zaharia, and James Zou. 2024. <span>“Are More <span>LLM</span>
+Calls All You Need? Towards the Scaling Properties of Compound
+<span>AI</span> Systems.”</span> In <em>Advances in Neural Information
+Processing Systems 37</em>, 45767–90. NeurIPS 2024. Neural Information
+Processing Systems Foundation, Inc. (NeurIPS). <a
+href="https://doi.org/10.52202/079017-1455">https://doi.org/10.52202/079017-1455</a>.
+</div>
+<div id="ref-chen2021evaluating" class="csl-entry" role="listitem">
+Chen, Mark, Jerry Tworek, Heewoo Jun, Qi-Ming Yuan, Henrique Pondé de
+Oliveira Pinto, Jared Kaplan, et al. 2021. <span>“Evaluating
+<span>Large</span> <span>Language</span> <span>Models</span>
+<span>Trained</span> on <span>Code</span>.”</span> <em>arXiv.org</em>.
+<a
+href="https://doi.org/10.48550/arXiv.2107.03374">https://doi.org/10.48550/arXiv.2107.03374</a>.
+</div>
+<div id="ref-chollet2019measure" class="csl-entry" role="listitem">
+Chollet, François. 2019. <span>“On the <span>Measure</span> of
+<span>Intelligence</span>.”</span> <em>arXiv.org</em>. <a
+href="https://doi.org/10.48550/arXiv.1911.01547">https://doi.org/10.48550/arXiv.1911.01547</a>.
+</div>
+<div id="ref-Clark_1998" class="csl-entry" role="listitem">
+Clark, A., and D. Chalmers. 1998. <span>“The Extended Mind.”</span>
+<em>Analysis</em> 58 (1): 7–19. <a
+href="https://doi.org/10.1093/analys/58.1.7">https://doi.org/10.1093/analys/58.1.7</a>.
+</div>
+<div id="ref-Cover_2005" class="csl-entry" role="listitem">
+Cover, Thomas M., and Joy A. Thomas. 2005. <em>Elements of Information
+Theory</em>. 2nd ed. Wiley. <a
+href="https://doi.org/10.1002/047174882x">https://doi.org/10.1002/047174882x</a>.
+</div>
+<div id="ref-Ellis_2021" class="csl-entry" role="listitem">
+Ellis, Kevin, Catherine Wong, Maxwell Nye, Mathias Sablé-Meyer, Lucas
+Morales, Luke Hewitt, Luc Cary, Armando Solar-Lezama, and Joshua B.
+Tenenbaum. 2021. <span>“<span>DreamCoder</span>: Bootstrapping Inductive
+Program Synthesis with Wake-Sleep Library Learning.”</span> In
+<em>Proceedings of the 42nd ACM SIGPLAN International Conference on
+Programming Language Design and Implementation</em>, 835–50. PLDI ’21.
+ACM. <a
+href="https://doi.org/10.1145/3453483.3454080">https://doi.org/10.1145/3453483.3454080</a>.
+</div>
+<div id="ref-Evans_2008" class="csl-entry" role="listitem">
+Evans, Jonathan St. B. T. 2008. <span>“Dual-Processing Accounts of
+Reasoning, Judgment, and Social Cognition.”</span> <em>Annual Review of
+Psychology</em> 59 (1): 255–78. <a
+href="https://doi.org/10.1146/annurev.psych.59.103006.093629">https://doi.org/10.1146/annurev.psych.59.103006.093629</a>.
+</div>
+<div id="ref-fiorilla2026arc" class="csl-entry" role="listitem">
+Fiorilla, Carmelo. 2026c. <span>“<span class="nocase">A Fragment of
+Kiafura on ARC-AGI-2: Frozen Runs, What They Transferred, and Why Static
+Memory Needs a Reasoner</span>.”</span> <a
+href="https://doi.org/10.5281/zenodo.24063720">https://doi.org/10.5281/zenodo.24063720</a>.
+</div>
+<div id="ref-fiorilla2026kiafura" class="csl-entry" role="listitem">
+———. 2026b. <span>“<span>Kiafura: An Externalized Reasoning
+Architecture</span>.”</span> <a
+href="https://doi.org/10.5281/zenodo.24063718">https://doi.org/10.5281/zenodo.24063718</a>.
+</div>
+<div id="ref-Friston_2026" class="csl-entry" role="listitem">
+Friston, Karl, Lancelot Da Costa, Alexander Tschantz, et al. 2026.
+<span>“Active Inference and Artificial Reasoning.”</span> <em>Nature
+Communications</em> 17 (1). <a
+href="https://doi.org/10.1038/s41467-026-77209-5">https://doi.org/10.1038/s41467-026-77209-5</a>.
+</div>
+<div id="ref-geifman2017selective" class="csl-entry" role="listitem">
+Geifman, Yonatan, and Ran El-Yaniv. 2017. <span>“Selective
+<span>Classification</span> for <span>Deep</span> <span>Neural</span>
+<span>Networks</span>.”</span> In <em>Neural Information Processing
+Systems</em>. <a
+href="https://doi.org/10.48550/arXiv.1705.08500">https://doi.org/10.48550/arXiv.1705.08500</a>.
+</div>
+<div id="ref-Gershman_2015" class="csl-entry" role="listitem">
+Gershman, Samuel J., Eric J. Horvitz, and Joshua B. Tenenbaum. 2015.
+<span>“Computational Rationality: A Converging Paradigm for Intelligence
+in Brains, Minds, and Machines.”</span> <em>Science</em> 349 (6245):
+273–78. <a
+href="https://doi.org/10.1126/science.aac6076">https://doi.org/10.1126/science.aac6076</a>.
+</div>
+<div id="ref-Gold_1967" class="csl-entry" role="listitem">
+Gold, E Mark. 1967. <span>“Language Identification in the Limit.”</span>
+<em>Information and Control</em> 10 (5): 447–74. <a
+href="https://doi.org/10.1016/s0019-9958(67)91165-5">https://doi.org/10.1016/s0019-9958(67)91165-5</a>.
+</div>
+<div id="ref-Grofman_1983" class="csl-entry" role="listitem">
+Grofman, Bernard, Guillermo Owen, and Scott L. Feld. 1983.
+<span>“Thirteen Theorems in Search of the Truth.”</span> <em>Theory and
+Decision</em> 15 (3): 261–78. <a
+href="https://doi.org/10.1007/bf00125672">https://doi.org/10.1007/bf00125672</a>.
+</div>
+<div id="ref-Hutchins_1995" class="csl-entry" role="listitem">
+Hutchins, Edwin. 1995. <em>Cognition in the Wild</em>. The MIT Press. <a
+href="https://doi.org/10.7551/mitpress/1881.001.0001">https://doi.org/10.7551/mitpress/1881.001.0001</a>.
+</div>
+<div id="ref-Johnson_Laird_2010" class="csl-entry" role="listitem">
+Johnson-Laird, Philip N. 2010. <span>“Mental Models and Human
+Reasoning.”</span> <em>Proceedings of the National Academy of
+Sciences</em> 107 (43): 18243–50. <a
+href="https://doi.org/10.1073/pnas.1012933107">https://doi.org/10.1073/pnas.1012933107</a>.
+</div>
+<div id="ref-Laird_1986" class="csl-entry" role="listitem">
+Laird, John E., Paul S. Rosenbloom, and Allen Newell. 1986.
+<span>“Chunking in <span>Soar</span>: The Anatomy of a General Learning
+Mechanism.”</span> <em>Machine Learning</em> 1 (1): 11–46. <a
+href="https://doi.org/10.1007/bf00116249">https://doi.org/10.1007/bf00116249</a>.
+</div>
+<div id="ref-Lake_2016" class="csl-entry" role="listitem">
+Lake, Brenden M., Tomer D. Ullman, Joshua B. Tenenbaum, and Samuel J.
+Gershman. 2016. <span>“Building Machines That Learn and Think Like
+People.”</span> <em>Behavioral and Brain Sciences</em> 40 (November). <a
+href="https://doi.org/10.1017/s0140525x16001837">https://doi.org/10.1017/s0140525x16001837</a>.
+</div>
+<div id="ref-liao2025arcagi" class="csl-entry" role="listitem">
+Liao, Isaac, and Albert Gu. 2025.
+<span>“<span>ARC</span>-<span>AGI</span> <span>Without</span>
+<span>Pretraining</span>.”</span> <em>arXiv Preprint</em>. <a
+href="https://doi.org/10.48550/arXiv.2512.06104">https://doi.org/10.48550/arXiv.2512.06104</a>.
+</div>
+<div id="ref-Lieder_2019" class="csl-entry" role="listitem">
+Lieder, Falk, and Thomas L. Griffiths. 2019. <span>“Resource-Rational
+Analysis: Understanding Human Cognition as the Optimal Use of Limited
+Computational Resources.”</span> <em>Behavioral and Brain Sciences</em>
+43 (February). <a
+href="https://doi.org/10.1017/s0140525x1900061x">https://doi.org/10.1017/s0140525x1900061x</a>.
+</div>
+<div id="ref-Minero_2009" class="csl-entry" role="listitem">
+Minero, Paolo, Massimo Franceschetti, Subhrakanti Dey, and Girish N.
+Nair. 2009. <span>“Data Rate Theorem for Stabilization over Time-Varying
+Feedback Channels.”</span> <em>IEEE Transactions on Automatic
+Control</em> 54 (2): 243–55. <a
+href="https://doi.org/10.1109/tac.2008.2010887">https://doi.org/10.1109/tac.2008.2010887</a>.
+</div>
+<div id="ref-Mitchell_1982" class="csl-entry" role="listitem">
+Mitchell, Tom M. 1982. <span>“Generalization as Search.”</span>
+<em>Artificial Intelligence</em> 18 (2): 203–26. <a
+href="https://doi.org/10.1016/0004-3702(82)90040-6">https://doi.org/10.1016/0004-3702(82)90040-6</a>.
+</div>
+<div id="ref-olsson2022incontext" class="csl-entry" role="listitem">
+Olsson, Catherine, Nelson Elhage, Neel Nanda, et al. 2022.
+<span>“In-Context <span>Learning</span> and <span>Induction</span>
+<span>Heads</span>.”</span> <em>arXiv Preprint arXiv:2209.11895</em>. <a
+href="https://doi.org/10.48550/arXiv.2209.11895">https://doi.org/10.48550/arXiv.2209.11895</a>.
+</div>
+<div id="ref-Ouyang_2022" class="csl-entry" role="listitem">
+Ouyang, Long, Jeffrey Wu, Xu Jiang, et al. 2022. <span>“Training
+Language Models to Follow Instructions with Human Feedback.”</span> In
+<em>Advances in Neural Information Processing Systems 35</em>, 27730–44.
+NeurIPS 2022. Neural Information Processing Systems Foundation, Inc.
+(NeurIPS). <a
+href="https://doi.org/10.52202/068431-2011">https://doi.org/10.52202/068431-2011</a>.
+</div>
+<div id="ref-packer2023memgpt" class="csl-entry" role="listitem">
+Packer, Charles, Sarah Wooders, Kevin Lin, Vivian Fang, Shishir G.
+Patil, Ion Stoica, and Joseph Gonzalez. 2023.
+<span>“<span>MemGPT</span>: <span>Towards</span> <span>LLMs</span> as
+<span>Operating</span> <span>Systems</span>.”</span> <em>arXiv.org</em>.
+<a
+href="https://doi.org/10.48550/arXiv.2310.08560">https://doi.org/10.48550/arXiv.2310.08560</a>.
+</div>
+<div id="ref-Rissanen_1978" class="csl-entry" role="listitem">
+Rissanen, J. 1978. <span>“Modeling by Shortest Data Description.”</span>
+<em>Automatica</em> 14 (5): 465–71. <a
+href="https://doi.org/10.1016/0005-1098(78)90005-5">https://doi.org/10.1016/0005-1098(78)90005-5</a>.
+</div>
+<div id="ref-Rosenblueth_1943" class="csl-entry" role="listitem">
+Rosenblueth, Arturo, Norbert Wiener, and Julian Bigelow. 1943.
+<span>“Behavior, Purpose and Teleology.”</span> <em>Philosophy of
+Science</em> 10 (1): 18–24. <a
+href="https://doi.org/10.1086/286788">https://doi.org/10.1086/286788</a>.
+</div>
+<div id="ref-Russell_1995" class="csl-entry" role="listitem">
+Russell, S. J., and D. Subramanian. 1995. <span>“Provably
+Bounded-Optimal Agents.”</span> <em>Journal of Artificial Intelligence
+Research</em> 2 (May): 575–609. <a
+href="https://doi.org/10.1613/jair.133">https://doi.org/10.1613/jair.133</a>.
+</div>
+<div id="ref-Russell_1997" class="csl-entry" role="listitem">
+Russell, Stuart J. 1997. <span>“Rationality and Intelligence.”</span>
+<em>Artificial Intelligence</em> 94 (1-2): 57–77. <a
+href="https://doi.org/10.1016/s0004-3702(97)00026-x">https://doi.org/10.1016/s0004-3702(97)00026-x</a>.
+</div>
+<div id="ref-Russell_1991" class="csl-entry" role="listitem">
+Russell, Stuart, and Eric Wefald. 1991. <span>“Principles of
+Metareasoning.”</span> <em>Artificial Intelligence</em> 49 (1-3):
+361–95. <a
+href="https://doi.org/10.1016/0004-3702(91)90015-c">https://doi.org/10.1016/0004-3702(91)90015-c</a>.
+</div>
+<div id="ref-Simon_1955" class="csl-entry" role="listitem">
+Simon, Herbert A. 1955. <span>“A Behavioral Model of Rational
+Choice.”</span> <em>The Quarterly Journal of Economics</em> 69 (1): 99.
+<a
+href="https://doi.org/10.2307/1884852">https://doi.org/10.2307/1884852</a>.
+</div>
+<div id="ref-wang2022selfconsistency" class="csl-entry" role="listitem">
+Wang, Xuezhi, Jason Wei, Dale Schuurmans, Quoc Le, Ed Chi, Sharan
+Narang, Aakanksha Chowdhery, and Denny Zhou. 2022.
+<span>“Self-Consistency <span>Improves</span> <span>Chain</span> of
+<span>Thought</span> <span>Reasoning</span> in <span>Language</span>
+<span>Models</span>.”</span> <a
+href="http://arxiv.org/abs/2203.11171v4">http://arxiv.org/abs/2203.11171v4</a>.
+</div>
+</div>
+</section>
+
+</article>
 <h2>Cite</h2><p>Fiorilla, C. (2026). <i>Reasoning Theory</i> [Preprint]. Zenodo. <a href="https://doi.org/10.5281/zenodo.24063714">https://doi.org/10.5281/zenodo.24063714</a></p>
 <pre>@misc{fiorilla2026reasoning,
   author    = {Fiorilla, Carmelo},
